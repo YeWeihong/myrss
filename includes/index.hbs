@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 
   <head>
@@ -322,8 +322,11 @@
         <!-- Backdrop -->
         <div class="absolute inset-0 bg-black/40" @click="closeDetail()"></div>
 
-        <!-- Card with side navigation -->
-        <div class="relative z-10 flex items-center justify-center gap-4 w-full h-full px-6 py-8">
+        <!-- Card with side navigation; clicking the empty area closes the modal -->
+        <div
+          class="relative z-10 flex items-center justify-center gap-4 w-full h-full px-6 py-8"
+          @click.self="closeDetail()"
+        >
           <!-- Previous article -->
           <button
             @click.stop="prevArticle()"
@@ -335,12 +338,12 @@
             </svg>
           </button>
 
-          <!-- Detail card -->
-          <article class="relative bg-[#fff9f9] rounded-2xl border border-[#fde8f2] shadow-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto overscroll-contain">
-            <!-- Close -->
+          <!-- Detail card wrapper: keeps the close button fixed while the card content scrolls -->
+          <div class="relative w-full max-w-3xl">
+            <!-- Close: pinned to the card corner, outside the scrollable content -->
             <button
               @click="closeDetail()"
-              class="absolute right-3 top-3 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-white/90 border border-[#f9c8e0] text-[#c47aa0] hover:text-[#e8649a] hover:bg-[#fdd8eb] transition-colors"
+              class="absolute right-2 top-2 z-20 flex items-center justify-center w-9 h-9 rounded-full bg-white/90 backdrop-blur border border-[#f9c8e0] text-[#c47aa0] shadow-md hover:text-[#e8649a] hover:bg-[#fdd8eb] transition-colors"
               aria-label="关闭"
             >
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -348,55 +351,58 @@
               </svg>
             </button>
 
-            <!-- Hero image -->
-            <div x-show="selectedArticle?.imageUrl" class="flex-shrink-0">
-              <img
-                :src="selectedArticle?.imageUrl || ''"
-                :alt="selectedArticle?.title || ''"
-                class="w-full max-h-64 object-cover rounded-t-2xl"
-              />
-            </div>
-
-            <div class="p-6 flex flex-col gap-4">
-              <!-- Meta: source · date · position -->
-              <div class="flex items-center gap-2 text-xs text-[#b88aaa] flex-wrap">
-                <span class="font-medium" x-text="selectedArticle?.source || ''"></span>
-                <span class="opacity-50">·</span>
-                <time x-text="selectedArticle?.dateDisplay || ''"></time>
-                <span class="ml-auto" x-text="positionLabel()"></span>
+            <!-- Detail card: only the inner content scrolls; the close button above stays put -->
+            <article class="bg-[#fff9f9] rounded-2xl border border-[#fde8f2] shadow-2xl w-full max-h-[85vh] overflow-y-auto overscroll-contain">
+              <!-- Hero image -->
+              <div x-show="selectedArticle?.imageUrl" class="flex-shrink-0">
+                <img
+                  :src="selectedArticle?.imageUrl || ''"
+                  :alt="selectedArticle?.title || ''"
+                  class="w-full max-h-64 object-cover rounded-t-2xl"
+                />
               </div>
 
-              <!-- Title -->
-              <h2
-                class="text-lg font-bold text-[#2d2d2d] leading-snug"
-                x-text="selectedArticle?.title || ''"
-              ></h2>
+              <div class="p-6 flex flex-col gap-4">
+                <!-- Meta: source · date · position -->
+                <div class="flex items-center gap-2 text-xs text-[#b88aaa] flex-wrap">
+                  <span class="font-medium" x-text="selectedArticle?.source || ''"></span>
+                  <span class="opacity-50">·</span>
+                  <time x-text="selectedArticle?.dateDisplay || ''"></time>
+                  <span class="ml-auto" x-text="positionLabel()"></span>
+                </div>
 
-              <!-- Full description (HTML rendered) -->
-              <div
-                class="prose-detail text-sm text-[#444444] leading-relaxed"
-                x-html="selectedArticle?.descHTML || ''"
-              ></div>
+                <!-- Title -->
+                <h2
+                  class="text-lg font-bold text-[#2d2d2d] leading-snug"
+                  x-text="selectedArticle?.title || ''"
+                ></h2>
 
-              <!-- Hint -->
-              <p class="text-xs text-[#b88aaa] italic border-t border-[#fddaeb] pt-3">
-                如需阅读全文，请访问原文链接
-              </p>
+                <!-- Full description (HTML rendered) -->
+                <div
+                  class="prose-detail text-sm text-[#444444] leading-relaxed"
+                  x-html="selectedArticle?.descHTML || ''"
+                ></div>
 
-              <!-- Read original button -->
-              <a
-                :href="selectedArticle?.link || '#'"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#ffb1c5] hover:bg-[#ff8fb1] text-white text-sm font-semibold transition-colors"
-              >
-                阅读原文
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                </svg>
-              </a>
-            </div>
-          </article>
+                <!-- Hint -->
+                <p class="text-xs text-[#b88aaa] italic border-t border-[#fddaeb] pt-3">
+                  如需阅读全文，请访问原文链接
+                </p>
+
+                <!-- Read original button -->
+                <a
+                  :href="selectedArticle?.link || '#'"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#ffb1c5] hover:bg-[#ff8fb1] text-white text-sm font-semibold transition-colors"
+                >
+                  阅读原文
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
 
           <!-- Next article -->
           <button
