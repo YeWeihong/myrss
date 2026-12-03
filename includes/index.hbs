@@ -222,10 +222,10 @@
           :class="detailOpen ? 'translate-x-0' : 'translate-x-full'"
           x-cloak
         >
-          <!-- Floating back button: right-middle, within thumb reach -->
+          <!-- Floating back button: overlaid on the article text, right-middle, within thumb reach -->
           <button
             @click="closeDetail()"
-            class="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-12 h-12 rounded-full bg-white/90 backdrop-blur border border-[#f9c8e0] shadow-lg text-[#e8649a] hover:bg-[#fdd8eb] active:scale-95 transition-all"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-12 h-12 rounded-full bg-white/80 backdrop-blur-md border border-[#f9c8e0] shadow-lg shadow-[#f9c8e0]/60 text-[#e8649a] hover:bg-[#fdd8eb] active:scale-95 transition-all"
             aria-label="返回"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -263,8 +263,8 @@
               />
             </div>
 
-            <!-- pr-16 leaves a gutter for the floating back button -->
-            <div class="p-5 pr-16 flex flex-col gap-4 flex-1">
+            <!-- 按钮悬浮在正文之上，正文不为其留空隙 -->
+            <div class="p-5 flex flex-col gap-4 flex-1">
               <!-- Meta: source · date -->
               <div class="flex items-center gap-2 text-xs text-[#b88aaa] flex-wrap">
                 <span class="font-medium" x-text="selectedArticle?.source || ''"></span>
