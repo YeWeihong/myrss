@@ -38,18 +38,6 @@
   @media (min-width: 768px) {
     aside { position: sticky !important; }
   }
-  /* On desktop the detail panel becomes a sticky column – override the mobile fixed/transform */
-  @media (min-width: 1024px) {
-    .detail-panel {
-      position: sticky !important;
-      top: 0;
-      height: 100vh;
-      width: 380px !important;
-      transform: none !important;
-      box-shadow: none !important;
-      flex-shrink: 0;
-    }
-  }
   /* Prose styles for HTML content rendered inside the detail panel */
   .prose-detail img  { max-width: 100%; height: auto; border-radius: .5rem; margin: .5rem 0; }
   .prose-detail a    { color: #e8649a; text-decoration: underline; overflow-wrap: break-word; }
@@ -98,7 +86,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
-        @click="detailOpen = false"
+        @click="closeDetail()"
         class="fixed inset-0 z-30 bg-black/30 lg:hidden"
         style="display:none;"
       ></div>
@@ -163,49 +151,13 @@
             <span class="truncate">知乎日报</span>
           </button>
           <button
-            data-src="中国新闻周刊--经济"
+            data-src="环球科学"
             @click="setActive($el.dataset.src); sidebarOpen = false"
             :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
             class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
           >
             <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">中国新闻周刊--经济</span>
-          </button>
-          <button
-            data-src="中国新闻周刊--国际"
-            @click="setActive($el.dataset.src); sidebarOpen = false"
-            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
-            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">中国新闻周刊--国际</span>
-          </button>
-          <button
-            data-src="南方周末"
-            @click="setActive($el.dataset.src); sidebarOpen = false"
-            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
-            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">南方周末</span>
-          </button>
-          <button
-            data-src="RT World News"
-            @click="setActive($el.dataset.src); sidebarOpen = false"
-            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
-            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">RT World News</span>
-          </button>
-          <button
-            data-src="钛媒体：引领未来商业与生活新知"
-            @click="setActive($el.dataset.src); sidebarOpen = false"
-            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
-            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">钛媒体：引领未来商业与生活新知</span>
+            <span class="truncate">环球科学</span>
           </button>
           <button
             data-src="凤凰军事"
@@ -217,13 +169,40 @@
             <span class="truncate">凤凰军事</span>
           </button>
           <button
-            data-src="人物"
+            data-src="钛媒体：引领未来商业与生活新知"
             @click="setActive($el.dataset.src); sidebarOpen = false"
             :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
             class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
           >
             <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">人物</span>
+            <span class="truncate">钛媒体：引领未来商业与生活新知</span>
+          </button>
+          <button
+            data-src="RT World News"
+            @click="setActive($el.dataset.src); sidebarOpen = false"
+            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
+            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
+            <span class="truncate">RT World News</span>
+          </button>
+          <button
+            data-src="中国新闻周刊--国际"
+            @click="setActive($el.dataset.src); sidebarOpen = false"
+            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
+            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
+            <span class="truncate">中国新闻周刊--国际</span>
+          </button>
+          <button
+            data-src="中国新闻周刊--社会"
+            @click="setActive($el.dataset.src); sidebarOpen = false"
+            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
+            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
+            <span class="truncate">中国新闻周刊--社会</span>
           </button>
           <button
             data-src="中国经济时报"
@@ -233,6 +212,42 @@
           >
             <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
             <span class="truncate">中国经济时报</span>
+          </button>
+          <button
+            data-src="中国新闻周刊--经济"
+            @click="setActive($el.dataset.src); sidebarOpen = false"
+            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
+            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
+            <span class="truncate">中国新闻周刊--经济</span>
+          </button>
+          <button
+            data-src="中科院物理所"
+            @click="setActive($el.dataset.src); sidebarOpen = false"
+            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
+            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
+            <span class="truncate">中科院物理所</span>
+          </button>
+          <button
+            data-src="南方周末"
+            @click="setActive($el.dataset.src); sidebarOpen = false"
+            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
+            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
+            <span class="truncate">南方周末</span>
+          </button>
+          <button
+            data-src="人物"
+            @click="setActive($el.dataset.src); sidebarOpen = false"
+            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
+            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
+          >
+            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
+            <span class="truncate">人物</span>
           </button>
           <button
             data-src="知识分子"
@@ -289,15 +304,6 @@
             <span class="truncate">差评X.PIN</span>
           </button>
           <button
-            data-src="环球科学"
-            @click="setActive($el.dataset.src); sidebarOpen = false"
-            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
-            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">环球科学</span>
-          </button>
-          <button
             data-src="竹新社 - Telegram Channel"
             @click="setActive($el.dataset.src); sidebarOpen = false"
             :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
@@ -341,15 +347,6 @@
           >
             <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
             <span class="truncate">调查</span>
-          </button>
-          <button
-            data-src="中科院物理所"
-            @click="setActive($el.dataset.src); sidebarOpen = false"
-            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
-            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">中科院物理所</span>
           </button>
           <button
             data-src="看鉴中国 OutsightChina - Telegram Channel"
@@ -422,15 +419,6 @@
           >
             <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
             <span class="truncate">文章總匯 - 國家地理雜誌官方網站｜探索自然、科學與文化的最佳權</span>
-          </button>
-          <button
-            data-src="中国新闻周刊--社会"
-            @click="setActive($el.dataset.src); sidebarOpen = false"
-            :class="active === $el.dataset.src ? 'bg-[#ffb1c5] text-white shadow-sm' : 'text-[#555555] hover:bg-[#fdd8eb]'"
-            class="w-full text-left px-4 py-2 rounded-xl text-xs transition-colors duration-150 flex items-center gap-2.5"
-          >
-            <span class="w-2 h-2 rounded-full bg-[#ffa0bf] flex-shrink-0 opacity-70"></span>
-            <span class="truncate">中国新闻周刊--社会</span>
           </button>
           <button
             data-src="也谈钱"
@@ -518,8 +506,8 @@
 
         <!-- Sidebar Footer -->
         <div class="px-4 py-3 border-t border-[#f5bcd8] text-[10px] text-[#b88aaa]">
-          <a class="hover:text-[#e8649a] transition-colors" href="https://github.com/YeWeihong/myrss/actions/runs/47023960113">
-            构建于 <time datetime="2026-12-03T02:59:22.649Z">2026-12-03T02:59:22.649Z</time>
+          <a class="hover:text-[#e8649a] transition-colors" href="https://github.com/YeWeihong/myrss/actions/runs/47036194697">
+            构建于 <time datetime="2026-12-03T04:34:58.704Z">2026-12-03T04:34:58.704Z</time>
           </a>
           <div class="mt-0.5">
             <a class="hover:text-[#e8649a] transition-colors" href="https://github.com/osmoscraft/osmosfeed">osmosfeed 1.15.1</a>
@@ -924,6 +912,1485 @@ Kpler的数据显示，战争期间中国经由该海峡的石油进口量在4�
                   <!-- Read link – @click.stop so the card click doesn't also fire -->
                   <a
                     href="https://cn.nytimes.com/business/20261203/us-strait-of-hormuz-china/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">韩国政府认为，中朝双方未在领导人会晤通报中提及朝鲜半岛无核化问题，并不意味着两国领导人未讨论这一议题，也不代表北京已承认朝鲜的拥核地位。
+中国国家主席习近平与朝鲜领导人金正恩星期二至三（12月1日至2日）在北京两度会晤。中国公布的会晤成果聚焦深化双边战略关系与务实合作，未提及无核化问题，引发外界猜测北京是否已调整在朝核问题上的立场。
+据韩联社报道，一名不具名的韩国总统府官员星期四（12月3日）说：“我们不认为这意味着中方认同朝鲜的立场。”
+这名官员指出，中国过去从未使用承认朝鲜为拥核国家的措辞，而是反复强调有必要维持朝鲜半岛安全局势的延续性和稳定性。
+这名官员强调，承认朝鲜的拥核地位并不符合中国的国家利益，因为防止核扩散，以及东北亚地区可能出现的“核多米诺骨牌”效应，都与中国自身利益直接相关。
+这名官员说，韩国政府一直就此事向中方表达关切，并指出，如果对中朝对话未公开提及无核化问题的情况长期保持沉默，可能向朝鲜释放“错误”信号。
+韩国统一部同一天在向国会外交统一委员会汇报时也指出，目前尚不清楚习近平与金正恩是否在会晤中讨论无核化问题，但朝中双方均未在公开发布的消息中提及这一议题，并不意味着两国领导人没有讨论。
+韩国统一部研判，金正恩此次对中国进行国事访问，为朝中两国进一步深化战略关系提供了契机。与金正恩历次访华相比，北京此次给予他的接待规格最高，与国事访问的定位相符。
+统一部指出，从金正恩提出要将朝中关系发展为“最特殊、最真诚、最牢固”的关系，以及习近平强调两国关系充分体现高水平和战略性等表述来看，双方似乎都认为有必要共同应对不稳定的国际局势。
+统一部也关注金正恩此次访华的时间点，即中国上月主办亚太经济合作组织（APEC）峰会之后、美国本月主办二十国集团（G20）峰会之前，认为两国领导人可能借此次会晤交换信息、协调战略。
+一名韩国统一部官员向媒体指出，金正恩此次访华巩固了中朝领导人今年6月在平壤会晤时建立的战略共识。尤其值得关注的是，双方强调加强党际交流，并相互支持彼此的政治制度和战略。
+这名官员也指出，金正恩星期三（2日）参观中共中央党校，与习近平今年6月访朝期间参观朝鲜劳动党中央干部学校的安排相呼应。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://cassette.sphdigital.com.sg/image/zaobao/46232c431ce52a15ea778c648e67f475d2663a585a738fb2a0d545b86a68b271"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T04:34:29.645Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    韩总统府：习金会未提无核化 不代表中国承认朝鲜拥核地位
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    韩国政府认为，中朝双方未在领导人会晤通报中提及朝鲜半岛无核化问题，并不意味着两国领导人未讨论这一议题，也不代表北京已承认朝鲜的拥核地位。
+中国国家主席习近平与朝鲜领导人金正恩星期二至三（12月1日至2日）在北京两度会晤。中国公布的会晤成果聚焦深化双边战略关系与务实合作，未提及无核化问题，引发外界猜测北京是否已调整在朝核问题上的立场。
+据韩联社报道，一名不具名的韩国总统府官员星期四（12月3日）说：“我们不认为这意味着中方认同朝鲜的立场。”
+这名官员指出，中国过去从未使用承认朝鲜为拥核国家的措辞，而是反复强调有必要维持朝鲜半岛安全局势的延续性和稳定性。
+这名官员强调，承认朝鲜的拥核地位并不符合中国的国家利益，因为防止核扩散，以及东北亚地区可能出现的“核多米诺骨牌”效应，都与中国自身利益直接相关。
+这名官员说，韩国政府一直就此事向中方表达关切，并指出，如果对中朝对话未公开提及无核化问题的情况长期保持沉默，可能向朝鲜释放“错误”信号。
+韩国统一部同一天在向国会外交统一委员会汇报时也指出，目前尚不清楚习近平与金正恩是否在会晤中讨论无核化问题，但朝中双方均未在公开发布的消息中提及这一议题，并不意味着两国领导人没有讨论。
+韩国统一部研判，金正恩此次对中国进行国事访问，为朝中两国进一步深化战略关系提供了契机。与金正恩历次访华相比，北京此次给予他的接待规格最高，与国事访问的定位相符。
+统一部指出，从金正恩提出要将朝中关系发展为“最特殊、最真诚、最牢固”的关系，以及习近平强调两国关系充分体现高水平和战略性等表述来看，双方似乎都认为有必要共同应对不稳定的国际局势。
+统一部也关注金正恩此次访华的时间点，即中国上月主办亚太经济合作组织（APEC）峰会之后、美国本月主办二十国集团（G20）峰会之前，认为两国领导人可能借此次会晤交换信息、协调战略。
+一名韩国统一部官员向媒体指出，金正恩此次访华巩固了中朝领导人今年6月在平壤会晤时建立的战略共识。尤其值得关注的是，双方强调加强党际交流，并相互支持彼此的政治制度和战略。
+这名官员也指出，金正恩星期三（2日）参观中共中央党校，与习近平今年6月访朝期间参观朝鲜劳动党中央干部学校的安排相呼应。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.zaobao.com.sg/news/china/story20261203-10097606"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">日本国防部星期四（12月3日）反驳中国关于日方侵权挑衅活动的指责，并称日本自卫队是在国内法和国际法框架下，开展正当活动。
+解放军东部战区星期三（2日）在社媒公布，东部战区组织军机在东海相关空域开展战备巡航，并称“这是对日方近期一系列侵权挑衅活动的必要回应”。
+东部战区也说，战区部队时刻保持高度戒备，坚决捍卫国家主权安全和地区和平稳定。
+据路透社报道，日本国防部在社交平台X（前称推特）称：“中方的说法是不可接受的。”
+此外，日本内阁秘书长木原稔星期四在记者会上说，日本将保持警惕以确保国家安全，但拒绝说出日本是否会针对中方战备巡航行动，向中国提出抗议。
+日本首相高市早苗去年11月发表“台湾有事”相关言论后，中日两国关系跌入谷底。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://www.zaobao.com.sg/_web2/assets/social-share.png"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T04:34:29.610Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    中国指责有侵权挑衅活动 日本国防部做出反驳
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    日本国防部星期四（12月3日）反驳中国关于日方侵权挑衅活动的指责，并称日本自卫队是在国内法和国际法框架下，开展正当活动。
+解放军东部战区星期三（2日）在社媒公布，东部战区组织军机在东海相关空域开展战备巡航，并称“这是对日方近期一系列侵权挑衅活动的必要回应”。
+东部战区也说，战区部队时刻保持高度戒备，坚决捍卫国家主权安全和地区和平稳定。
+据路透社报道，日本国防部在社交平台X（前称推特）称：“中方的说法是不可接受的。”
+此外，日本内阁秘书长木原稔星期四在记者会上说，日本将保持警惕以确保国家安全，但拒绝说出日本是否会针对中方战备巡航行动，向中国提出抗议。
+日本首相高市早苗去年11月发表“台湾有事”相关言论后，中日两国关系跌入谷底。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.zaobao.com.sg/news/china/story20261203-10097514"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">台湾在野的国民党在九合一地方选举失利后，中国大陆国台办前副主任王在希撰文指出，国民党此次败选的根本原因是内部不团结，中央与地方未能有效协调，而失守台中市是此次选举的最大败笔，不仅影响台中市长卢秀燕的政治前途，也影响国民党的整体选情。
+王在希星期三（12月2日）在大陆智库昆仑策研究院旗下的昆仑策网发表题为《台湾“九合一”选举情况及其前景分析》的文章，指出国民党此次不仅丢失多个原先执政的县市，总得票率也自2014年以来首次被民进党反超。
+王在希认为，国民党内部互相争权夺利、中央与地方协调不畅，以及部分选区提名不当引发内斗，都是导致败选的根本原因。台中、台北、新北等地候选人婉拒国民党主席郑丽文辅选，更暴露出党内矛盾。
+谈及台中市选举，王在希指出，卢秀燕主政台中八年，政绩不差，个人声望也较高，但她此次除了担任台北市长蒋万安竞选总部负责人，也频频为新北市长候选人李四川站台，结果“大意失荆州”。
+王在希认为，国民党在台中未能启动紧急动员机制，与民众党的合作也不充分，最终导致国民党籍立委江启臣未能接棒卢秀燕。
+相比之下，王在希认为，蒋万安成功连任台北市长，除了施政表现获得肯定、竞选团队成功催票等因素，也得益于蓝白两党的有效合作，尤其是民众党创党主席柯文哲在选战最后阶段公开为蒋万安站台。
+现年80岁的王在希曾于2000年至2006年担任大陆国台办副主任，卸任后曾任海峡两岸关系协会副会长，目前也是昆仑策研究院副院长、高级研究员。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://cassette.sphdigital.com.sg/image/zaobao/7b0c86c16100a90034216c2b85433f34aec3fa6622a91c2135c0f3e18ee23b10"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T04:34:29.516Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    国台办前副主任：国民党败选根本原因是内部不团结
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    台湾在野的国民党在九合一地方选举失利后，中国大陆国台办前副主任王在希撰文指出，国民党此次败选的根本原因是内部不团结，中央与地方未能有效协调，而失守台中市是此次选举的最大败笔，不仅影响台中市长卢秀燕的政治前途，也影响国民党的整体选情。
+王在希星期三（12月2日）在大陆智库昆仑策研究院旗下的昆仑策网发表题为《台湾“九合一”选举情况及其前景分析》的文章，指出国民党此次不仅丢失多个原先执政的县市，总得票率也自2014年以来首次被民进党反超。
+王在希认为，国民党内部互相争权夺利、中央与地方协调不畅，以及部分选区提名不当引发内斗，都是导致败选的根本原因。台中、台北、新北等地候选人婉拒国民党主席郑丽文辅选，更暴露出党内矛盾。
+谈及台中市选举，王在希指出，卢秀燕主政台中八年，政绩不差，个人声望也较高，但她此次除了担任台北市长蒋万安竞选总部负责人，也频频为新北市长候选人李四川站台，结果“大意失荆州”。
+王在希认为，国民党在台中未能启动紧急动员机制，与民众党的合作也不充分，最终导致国民党籍立委江启臣未能接棒卢秀燕。
+相比之下，王在希认为，蒋万安成功连任台北市长，除了施政表现获得肯定、竞选团队成功催票等因素，也得益于蓝白两党的有效合作，尤其是民众党创党主席柯文哲在选战最后阶段公开为蒋万安站台。
+现年80岁的王在希曾于2000年至2006年担任大陆国台办副主任，卸任后曾任海峡两岸关系协会副会长，目前也是昆仑策研究院副院长、高级研究员。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.zaobao.com.sg/news/china/story20261203-10097829"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">一份最新发布的行业报告预计，今年中国游戏市场实际销售收入有望突破3700亿元（人民币，下同，719亿新元），约为2008年的20倍。随着游戏与人工智能（AI）等新兴技术加速融合，游戏产业的应用场景也逐步拓展至教育、医疗等领域。
+据中新社报道，《游戏科技创新发展报告（白马湖报告）》星期二（12月1日）在浙江杭州举行的2026白马湖游戏科技创新大会上发布。
+中国音像与数字出版协会此前公布的数据显示，去年中国游戏市场实际销售收入达3507.89亿元，同比增长7.68%；今年上半年则达到1884.5亿元，同比增长12.17%。若今年全年销售收入突破3700亿元，意味着同比增幅将超过5%。
+星期二发布的报告指出，今年游戏与科技结合程度指数达到122.7，较去年同期增长超过20%，显示游戏产业与科技创新的融合程度进一步加深。
+报告也指出，游戏产业的应用场景已从传统娱乐延伸至教育、医疗与助残等领域。例如，中国游戏企业已开发出专为视障人士设计的游戏产品，包括《长空暗影》《荣耀战场》等，用户可通过声音完成游戏操作。
+展望未来，报告预计，随着交互型AI游戏与世界模型技术持续发展，游戏将能为玩家提供更加丰富的个性化体验，游戏科技产业的区域布局也将发生变化，企业自主研发与本土技术孵化将成为发展重点。
+报告认为，政策支持和地方产业生态将成为中国游戏科技产业的核心竞争力之一。
+以近年来积极发展游戏产业的杭州为例，当地除了提供资金支持，也通过设立科创基金、开放应用场景、推动产业链协同，以及实施针对不同企业的税务支持措施等，促进游戏产业与科技创新融合发展。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://cassette.sphdigital.com.sg/image/zaobao/04c131fb426406d0382219958b8abb724d9341f3615ed923940d0092ca5f6ab7"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T04:34:29.393Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    报告：中国游戏市场今年销售收入料突破3700亿元人民币
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    一份最新发布的行业报告预计，今年中国游戏市场实际销售收入有望突破3700亿元（人民币，下同，719亿新元），约为2008年的20倍。随着游戏与人工智能（AI）等新兴技术加速融合，游戏产业的应用场景也逐步拓展至教育、医疗等领域。
+据中新社报道，《游戏科技创新发展报告（白马湖报告）》星期二（12月1日）在浙江杭州举行的2026白马湖游戏科技创新大会上发布。
+中国音像与数字出版协会此前公布的数据显示，去年中国游戏市场实际销售收入达3507.89亿元，同比增长7.68%；今年上半年则达到1884.5亿元，同比增长12.17%。若今年全年销售收入突破3700亿元，意味着同比增幅将超过5%。
+星期二发布的报告指出，今年游戏与科技结合程度指数达到122.7，较去年同期增长超过20%，显示游戏产业与科技创新的融合程度进一步加深。
+报告也指出，游戏产业的应用场景已从传统娱乐延伸至教育、医疗与助残等领域。例如，中国游戏企业已开发出专为视障人士设计的游戏产品，包括《长空暗影》《荣耀战场》等，用户可通过声音完成游戏操作。
+展望未来，报告预计，随着交互型AI游戏与世界模型技术持续发展，游戏将能为玩家提供更加丰富的个性化体验，游戏科技产业的区域布局也将发生变化，企业自主研发与本土技术孵化将成为发展重点。
+报告认为，政策支持和地方产业生态将成为中国游戏科技产业的核心竞争力之一。
+以近年来积极发展游戏产业的杭州为例，当地除了提供资金支持，也通过设立科创基金、开放应用场景、推动产业链协同，以及实施针对不同企业的税务支持措施等，促进游戏产业与科技创新融合发展。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.zaobao.com.sg/news/china/story20261203-10097658"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">中国信用债遭遇抛售，引发部分基金创纪录的赎回，令财富管理行业承压。
+据彭博社报道，数据显示，专注固定收益投资的交易所交易基金（ETF）11月资金流出总额达1170亿元人民币（约227亿新元），创单月最高纪录，终结了这个规模达1万亿元的市场连续九个月资金流入的势头。
+规模达34万亿元的银行理财产品市场也受到冲击。行业研究机构普益标准的数据显示，截至11月29日，约14%的此类产品跌破净值，一个月前这一比例仅为2%。
+此前，中国国有企业珠海华发集团有限公司旗下信托产品出现兑付问题，引发投资者撤资，并激起对信用风险的更广泛担忧，令中国债市的强劲涨势戛然而止。
+在珠海华发事件发生前，中国债市一直表现强劲，与全球债市的动荡形成鲜明对比。
+国有企业未能按时兑付的情况在中国较为罕见，珠海华发事件带来的冲击迅速推高了融资成本，并迫使发行人取消债券发行。与此同时，赎回压力蔓延至国债，因为当管理人急需现金应对赎回时，国债比企业债更容易出售。
+报道分析，基金表现恶化可能加剧赎回，并考验中国政府对融资成本上升的容忍度。理财产品持续亏损，还可能进一步削弱居民的信心和消费。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://www.zaobao.com.sg/_web2/assets/social-share.png"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国新闻 | 联合早报 - 享誉新加坡与国际的新闻媒体</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T04:34:29.387Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    中国债市赎回潮导致ETF资金创纪录流出
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    中国信用债遭遇抛售，引发部分基金创纪录的赎回，令财富管理行业承压。
+据彭博社报道，数据显示，专注固定收益投资的交易所交易基金（ETF）11月资金流出总额达1170亿元人民币（约227亿新元），创单月最高纪录，终结了这个规模达1万亿元的市场连续九个月资金流入的势头。
+规模达34万亿元的银行理财产品市场也受到冲击。行业研究机构普益标准的数据显示，截至11月29日，约14%的此类产品跌破净值，一个月前这一比例仅为2%。
+此前，中国国有企业珠海华发集团有限公司旗下信托产品出现兑付问题，引发投资者撤资，并激起对信用风险的更广泛担忧，令中国债市的强劲涨势戛然而止。
+在珠海华发事件发生前，中国债市一直表现强劲，与全球债市的动荡形成鲜明对比。
+国有企业未能按时兑付的情况在中国较为罕见，珠海华发事件带来的冲击迅速推高了融资成本，并迫使发行人取消债券发行。与此同时，赎回压力蔓延至国债，因为当管理人急需现金应对赎回时，国债比企业债更容易出售。
+报道分析，基金表现恶化可能加剧赎回，并考验中国政府对融资成本上升的容忍度。理财产品持续亏损，还可能进一步削弱居民的信心和消费。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.zaobao.com.sg/news/china/story20261203-10097494"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="知乎日报"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">biokiwi，用生命科学的角度看世界！
+查看知乎原文
+
+
+
+所有鸟类都没有甜味受体。它们吃水果的时候，尝到的可能是”鲜味”，而不是”甜味”。
+这个事实可能颠覆很多人的直觉——你看那些小鸟叽叽喳喳地啄食浆果，蜂鸟疯狂地吸食花蜜，你以为它们和我们一样在享受甜蜜。但从生物学的角度看，鸟类感知到的”好吃”，和我们完全不是一回事。
+
+
+我们先来聊聊味觉的基本原理。
+人类有五种基本味觉：酸、甜、苦、咸、鲜。每种味觉背后都有对应的受体：
+酸味：感知氢离子（H+），受体叫 OTOP1
+甜味：感知糖类（葡萄糖、果糖、蔗糖）
+咸味：感知钠离子（Na+）等阳性盐离子
+苦味：感知各种潜在有毒物质
+鲜味：感知蛋白质中的氨基酸
+其中，甜味和鲜味的受体在蛋白质分类上属于同一个大家族，它们的分子结构非常相似。这一点非常关键，后面会用到。
+鸟类的祖先是恐龙。在恐龙时代，鸟类那一支的祖先——类似小型兽脚类恐龙——主要是吃肉的。像霸王龙、小暴龙这些两条腿走路的家伙，它们的食谱里根本没有水果。
+在以肉食为主的漫长演化中，鸟类祖先的甜味受体因为长期用不上，逐渐丢失了。
+这就像一个功能你长期不用，手机系统更新的时候就把它删掉了。到今天，全部鸟类都没有识别葡萄糖、果糖的甜味受体。
+那你可能要问了：既然尝不出甜味，蜂鸟为什么还拼命吸花蜜？那些吃浆果的鸟又图什么呢？
+答案就藏在甜味和鲜味受体的”亲缘关系”里。
+因为甜味受体和鲜味受体的分子结构本来就很像，所以在一些后来转向以花蜜和果实为食的鸟类中，鲜味受体发生了改造——它被”魔改”成了一种能感知糖分子的新受体。
+
+但请注意：这并不是重新长出了甜味受体，而是在鲜味受体的基础上做了二次开发。
+所以当鸟类吃到糖的时候，它体验到的可能是一种”鲜”的感觉——类似我们吃味精时的感受——而不是我们理解的”甜”。
+想象一下：一只鸟啄食一颗成熟的蓝莓，它感受到的不是甜蜜，而是一种类似鸡汤的鲜美。这个画面是不是既滑稽又奇妙？
+包括很多现在以吃虫子为主的鸟类，它们可能更偏向于维持原始的鲜味受体功能，毕竟虫子里的氨基酸才是它们日常需要感知的味道。
+不只是甜味，鸟类在酸味感知上也和我们截然不同。
+我们觉得蓝莓、草莓很甜，但实际上这些浆果的 pH 值大约在 2.5 到 3.5 之间——比柠檬（pH 约 2）好不了多少。我们之所以觉得它甜，是因为现代培育品种的糖分足够高，把酸味给盖住了。但在野生状态下，大部分小浆果其实都偏酸。
+而鸟类的酸味受体 OTOP1 呢？
+研究发现，鸟类的酸味受体在 pH 值降到 2.5 的时候依然”不报警”，几乎没有反应。相当于它们吃到接近柠檬酸度的东西，也觉得”没啥味道”。
+
+如果鸟类世界有科学家，他们定义的”中性 pH”可能得从 2 开始算起。
+这也是为什么鸟类敢去啄那些还没完全成熟的果子——对它们来说根本不算酸。这在竞争激烈的自然界是一个巨大的优势：别的动物都在等果子变甜，鸟已经提前把半生不熟的果子吃完了。
+更有意思的是鸟类的视觉。
+人类有三种颜色感受器（红、绿、蓝），但鸟类有四种，多出来的那一种能感知紫外线。
+这意味着什么？有些浆果的表面会反射紫外线。在我们眼里平平无奇甚至其貌不扬的野果，在鸟的眼中可能闪闪发光。同样，我们看着一只通体黑色的鸟，在另一只鸟的眼里可能是”五彩斑斓的黑”——因为它的羽毛在紫外线波段有丰富的色彩变化。
+有些我们觉得很丑的果子，其实根本不是为我们准备的。在鸟的世界里，它可能美得不可方物。
+水果的鲜艳颜色和鸟类的四色视觉，很可能就是一个协同进化的结果。水果变得更鲜艳来吸引鸟类，鸟类的视觉变得更敏锐来找到水果，双方在几亿年的时间里互相推动、共同演化。
+所以，鸟类吃水果图什么？
+它们图的是能量——水果富含果糖和葡萄糖，是高效的能量来源。只不过鸟类感知这份能量的方式和我们完全不同：它们”看到”的颜色比我们丰富，”尝到”的酸比我们少得多，而”甜味”这个概念，在它们的味觉世界里可能根本不存在——取而代之的，是一种我们难以想象的”鲜”。
+每一种动物都活在自己独特的感官世界里。同一颗草莓，在你口中是酸甜交织的夏天味道，在鸟的口中是一颗鲜美的能量胶囊，在你家猫的口中可能什么味道都没有（因为猫科动物同样没有甜味受体）。
+味觉从来不是客观的，它是每个物种和自然界之间，经过亿万年谈判后达成的独特协议。
+本期内容来自我们最新播客，生物漫游指南，在知乎、小宇宙、网易云等多个平台均可以收听：
+吃了这么多水果，原来我一直是植物的跑腿小哥 | 串台排排坐吃果果
+查看知乎讨论</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://pic1.zhimg.com/v2-5b84e19dd8b0232c0baa726b3dd47d30.jpg?source&#x3D;8673f162"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">知乎日报</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T04:34:27.836Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    鸟类能尝出果实的甜味吗？
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    biokiwi，用生命科学的角度看世界！
+查看知乎原文
+
+
+
+所有鸟类都没有甜味受体。它们吃水果的时候，尝到的可能是”鲜味”，而不是”甜味”。
+这个事实可能颠覆很多人的直觉——你看那些小鸟叽叽喳喳地啄食浆果，蜂鸟疯狂地吸食花蜜，你以为它们和我们一样在享受甜蜜。但从生物学的角度看，鸟类感知到的”好吃”，和我们完全不是一回事。
+
+
+我们先来聊聊味觉的基本原理。
+人类有五种基本味觉：酸、甜、苦、咸、鲜。每种味觉背后都有对应的受体：
+酸味：感知氢离子（H+），受体叫 OTOP1
+甜味：感知糖类（葡萄糖、果糖、蔗糖）
+咸味：感知钠离子（Na+）等阳性盐离子
+苦味：感知各种潜在有毒物质
+鲜味：感知蛋白质中的氨基酸
+其中，甜味和鲜味的受体在蛋白质分类上属于同一个大家族，它们的分子结构非常相似。这一点非常关键，后面会用到。
+鸟类的祖先是恐龙。在恐龙时代，鸟类那一支的祖先——类似小型兽脚类恐龙——主要是吃肉的。像霸王龙、小暴龙这些两条腿走路的家伙，它们的食谱里根本没有水果。
+在以肉食为主的漫长演化中，鸟类祖先的甜味受体因为长期用不上，逐渐丢失了。
+这就像一个功能你长期不用，手机系统更新的时候就把它删掉了。到今天，全部鸟类都没有识别葡萄糖、果糖的甜味受体。
+那你可能要问了：既然尝不出甜味，蜂鸟为什么还拼命吸花蜜？那些吃浆果的鸟又图什么呢？
+答案就藏在甜味和鲜味受体的”亲缘关系”里。
+因为甜味受体和鲜味受体的分子结构本来就很像，所以在一些后来转向以花蜜和果实为食的鸟类中，鲜味受体发生了改造——它被”魔改”成了一种能感知糖分子的新受体。
+
+但请注意：这并不是重新长出了甜味受体，而是在鲜味受体的基础上做了二次开发。
+所以当鸟类吃到糖的时候，它体验到的可能是一种”鲜”的感觉——类似我们吃味精时的感受——而不是我们理解的”甜”。
+想象一下：一只鸟啄食一颗成熟的蓝莓，它感受到的不是甜蜜，而是一种类似鸡汤的鲜美。这个画面是不是既滑稽又奇妙？
+包括很多现在以吃虫子为主的鸟类，它们可能更偏向于维持原始的鲜味受体功能，毕竟虫子里的氨基酸才是它们日常需要感知的味道。
+不只是甜味，鸟类在酸味感知上也和我们截然不同。
+我们觉得蓝莓、草莓很甜，但实际上这些浆果的 pH 值大约在 2.5 到 3.5 之间——比柠檬（pH 约 2）好不了多少。我们之所以觉得它甜，是因为现代培育品种的糖分足够高，把酸味给盖住了。但在野生状态下，大部分小浆果其实都偏酸。
+而鸟类的酸味受体 OTOP1 呢？
+研究发现，鸟类的酸味受体在 pH 值降到 2.5 的时候依然”不报警”，几乎没有反应。相当于它们吃到接近柠檬酸度的东西，也觉得”没啥味道”。
+
+如果鸟类世界有科学家，他们定义的”中性 pH”可能得从 2 开始算起。
+这也是为什么鸟类敢去啄那些还没完全成熟的果子——对它们来说根本不算酸。这在竞争激烈的自然界是一个巨大的优势：别的动物都在等果子变甜，鸟已经提前把半生不熟的果子吃完了。
+更有意思的是鸟类的视觉。
+人类有三种颜色感受器（红、绿、蓝），但鸟类有四种，多出来的那一种能感知紫外线。
+这意味着什么？有些浆果的表面会反射紫外线。在我们眼里平平无奇甚至其貌不扬的野果，在鸟的眼中可能闪闪发光。同样，我们看着一只通体黑色的鸟，在另一只鸟的眼里可能是”五彩斑斓的黑”——因为它的羽毛在紫外线波段有丰富的色彩变化。
+有些我们觉得很丑的果子，其实根本不是为我们准备的。在鸟的世界里，它可能美得不可方物。
+水果的鲜艳颜色和鸟类的四色视觉，很可能就是一个协同进化的结果。水果变得更鲜艳来吸引鸟类，鸟类的视觉变得更敏锐来找到水果，双方在几亿年的时间里互相推动、共同演化。
+所以，鸟类吃水果图什么？
+它们图的是能量——水果富含果糖和葡萄糖，是高效的能量来源。只不过鸟类感知这份能量的方式和我们完全不同：它们”看到”的颜色比我们丰富，”尝到”的酸比我们少得多，而”甜味”这个概念，在它们的味觉世界里可能根本不存在——取而代之的，是一种我们难以想象的”鲜”。
+每一种动物都活在自己独特的感官世界里。同一颗草莓，在你口中是酸甜交织的夏天味道，在鸟的口中是一颗鲜美的能量胶囊，在你家猫的口中可能什么味道都没有（因为猫科动物同样没有甜味受体）。
+味觉从来不是客观的，它是每个物种和自然界之间，经过亿万年谈判后达成的独特协议。
+本期内容来自我们最新播客，生物漫游指南，在知乎、小宇宙、网易云等多个平台均可以收听：
+吃了这么多水果，原来我一直是植物的跑腿小哥 | 串台排排坐吃果果
+查看知乎讨论
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://daily.zhihu.com/story/9794251"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="知乎日报"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">Azonker，Made Of Stone
+查看知乎原文
+
+
+
+你佛罗里达珍珠鳖叔叔，上可给欧洲殖民者一点小小的王八震撼，退可与短吻鳄共享巢穴，下还可配合路边骗子充当百年甲鱼精，龟小弟做的到吗？
+佛州珍珠鳖甚至完成了爬行类中唯二的，其中一次对美国飞机的损毁打击，属实是爬行之光。
+由于欧洲本土几乎不存在软壳鳖类，只有硬壳且性情温和的龟龟，因此欧洲人第一次见到佛罗里达鳖简直是大为震惊——世界上怎么会有这么敏捷迅速又长相邪恶的龟？
+“在这里，以及东佛罗里达所有的河流、湖泊和池塘中，都生活着巨大的软壳鳖。...
+它们身体扁平且很薄；长达两英尺半，背部宽十八英寸；在形状、外观和质地上，非常像海龟：整个背甲，除了并不突出的脊椎（或脊梁）以及两侧的肋骨外，都是柔软或呈软骨质的，煮沸后很容易化成胶冻状；背甲的前后边缘，似乎凸起着圆形的角质疣或结节。腹甲较小且呈半软骨状，除了一条在两端与背甲相连的狭窄横杠是坚硬的骨质外；头部大而呈棍棒状，近乎椭圆形，然而上颚向前突出并截断，有些像猪的鼻子，鼻孔就长在这个长吻的最前端；在这个长吻根部或基部的两侧是它的大眼睛；上喙呈钩状且锋利，宛如老鹰的喙——嘴唇和嘴角巨大、肿胀、布满皱纹，并长有尖长的肉刺（疣），它可以随意伸缩这些肉刺，这使该生物看起来面目可憎、令人毛骨悚然。
+它们会将自己埋在河流和池塘底部泥泞的淤泥中，藏身于鸢尾等水生植物的根部之下，只留出一个刚好够头部活动的孔洞；饥饿时，它们便蛰伏在这些地方，出其不意地捕捉猎物——以闪电般的速度探出头，死死咬住不幸游荡到其攻击范围内的粗心动物：它们的脖子能伸长到令人惊讶的程度，这使它们能够抓住在上方水面上游动的小水禽，并瞬间将其拖入深水。”——出自美国早期著名自然学家威廉·巴特拉姆的记录《Travels Through North &amp; South Carolina, Georgia, East &amp; West…</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://picx.zhimg.com/v2-8436b219bb9af6eb29da5e45bbf31fa7.jpg?source&#x3D;8673f162"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">知乎日报</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T04:34:27.566Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    为什么龟没有完全抢占鳖的生态位、淘汰掉鳖？
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    Azonker，Made Of Stone
+查看知乎原文
+
+
+
+你佛罗里达珍珠鳖叔叔，上可给欧洲殖民者一点小小的王八震撼，退可与短吻鳄共享巢穴，下还可配合路边骗子充当百年甲鱼精，龟小弟做的到吗？
+佛州珍珠鳖甚至完成了爬行类中唯二的，其中一次对美国飞机的损毁打击，属实是爬行之光。
+由于欧洲本土几乎不存在软壳鳖类，只有硬壳且性情温和的龟龟，因此欧洲人第一次见到佛罗里达鳖简直是大为震惊——世界上怎么会有这么敏捷迅速又长相邪恶的龟？
+“在这里，以及东佛罗里达所有的河流、湖泊和池塘中，都生活着巨大的软壳鳖。...
+它们身体扁平且很薄；长达两英尺半，背部宽十八英寸；在形状、外观和质地上，非常像海龟：整个背甲，除了并不突出的脊椎（或脊梁）以及两侧的肋骨外，都是柔软或呈软骨质的，煮沸后很容易化成胶冻状；背甲的前后边缘，似乎凸起着圆形的角质疣或结节。腹甲较小且呈半软骨状，除了一条在两端与背甲相连的狭窄横杠是坚硬的骨质外；头部大而呈棍棒状，近乎椭圆形，然而上颚向前突出并截断，有些像猪的鼻子，鼻孔就长在这个长吻的最前端；在这个长吻根部或基部的两侧是它的大眼睛；上喙呈钩状且锋利，宛如老鹰的喙——嘴唇和嘴角巨大、肿胀、布满皱纹，并长有尖长的肉刺（疣），它可以随意伸缩这些肉刺，这使该生物看起来面目可憎、令人毛骨悚然。
+它们会将自己埋在河流和池塘底部泥泞的淤泥中，藏身于鸢尾等水生植物的根部之下，只留出一个刚好够头部活动的孔洞；饥饿时，它们便蛰伏在这些地方，出其不意地捕捉猎物——以闪电般的速度探出头，死死咬住不幸游荡到其攻击范围内的粗心动物：它们的脖子能伸长到令人惊讶的程度，这使它们能够抓住在上方水面上游动的小水禽，并瞬间将其拖入深水。”——出自美国早期著名自然学家威廉·巴特拉姆的记录《Travels Through North &amp; South Carolina, Georgia, East &amp; West…
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://daily.zhihu.com/story/9794262"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="环球科学"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">将环球科学设为星标周一至周五第一时间掌握最新鲜的全球科技资讯· 气候变化 ·今年的超级厄尔尼诺可能推动了大规模动物死亡据《自然》新闻（Nature news）报道，今年的超级厄尔尼诺现象与东太平洋沿岸</template>
+
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">环球科学</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T04:04:34.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    本次超级厄尔尼诺可能推动了大规模动物死亡；贝努小行星样本中发现含磷化合物 | 环球科学要闻
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    将环球科学设为星标周一至周五第一时间掌握最新鲜的全球科技资讯· 气候变化 ·今年的超级厄尔尼诺可能推动了大规模动物死亡据《自然》新闻（Nature news）报道，今年的超级厄尔尼诺现象与东太平洋沿岸
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="http://mp.weixin.qq.com/s?__biz&#x3D;MjM5NDA1Njg2MA&#x3D;&#x3D;&amp;mid&#x3D;2652099073&amp;idx&#x3D;1&amp;sn&#x3D;177794571cb2ccb43859d035ad611005&amp;chksm&#x3D;bc3a53c26da5572af75a625b75f6bf473d5e84268d0179b8f1aca832ddd3e8fe65d70417ccc3&amp;scene&#x3D;0&amp;xtrack&#x3D;1#rd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="凤凰军事"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">12-03 06:41
+
+【环球时报综合报道】美国《防务邮报》网站12月1日透露，雷神公司已获得美国海军一项其他交易授权（OTA）协议，以推进下一代携带核弹头的潜射巡航导弹（SLCM-N）的开发工作。该导弹从研发之初就备受争议，被视为“美国降低核战争门槛的关键武器”。
+
+报道称，雷神公司的先进技术团队将负责完善导弹的设计，整合关键子系统，并为未来的原型演示做好准备。雷神公司先进技术部门负责人科林·韦兰称，“这份合同体现了增强国家威慑力以及扩大应对新兴威胁能力的重要性”，“基于数十年来在巡航导弹研发方面的经验，我们将运用成熟的工程设计、系统集成和测试技术，迅速开发出一种高度可靠的武器系统。”
+据介绍，SLCM-N项目是冷战期间装备的核武装版海基“战斧”巡航导弹的继任者。后者于20世纪80年代部署，射程约2500公里，可由水面舰艇和攻击型核潜艇搭载。由于当时它未被纳入美苏军控条约的限制，赋予了美国一种“规则例外”的灵活核打击能力。2013年美国海军将其退役后，美军内部对于失去这种“灵活核打击能力”念念不忘。在2018年的《核态势评估报告》中，时任特朗普政府提出了SLCM-N项目，计划装备于攻击核潜艇上，意在提供比战略核潜艇更灵活、更分散的前沿存在，同时避免占用水下战略核威慑力量的核心平台。
+但SLCM-N项目从提出之日起就争议巨大。支持者视其为美军必要的核威慑补充，能向盟友和对手发出清晰的信号，且因部署在分散的海军舰艇上而具备较强的生存力。但批评者认为，这种低当量、可前沿部署的核武器降低了核武器的使用门槛，可能被对手视为升级举动，从而使军控谈判复杂化，甚至引发军备竞赛。此外，由于其外观与常规巡航导弹难以区分，存在被对手误判为核攻击、从而引发意外升级的风险。
+拜登政府在2022年《核态势评估报告》中正式提议取消SLCM-N项目，理由是美国海军已经部署的W76-2低当量潜射弹道导弹弹头足以提供“灵活且低当量”的威慑选项，因此SLCM-N项目“不再必要”。美国海军在2023财年预算中更是以“成本与进度被认为不可接受”为由，直接取消了该项目的研发经费。
+然而美国国会在2024财年《国防授权法案》中重新启动了SLCM-N项目。该法案要求五角大楼将其列为重要的国防采购项目，并协同美国国家核安全局共同开发核弹头技术。报道提到，2025年美国海军战略系统项目主管约翰尼·沃尔夫海军中将表示，这种携带核弹头的巡航导弹将扩大美国总统应对“对手有限使用核武器及战略非核攻击”的能力。在2026年3月向国会提交的报告中，美国战略司令部将SLCM-N描述为“低当量、非弹道的战区核武器”，“它能提供更远的射程、更高的灵活性以及更强的生存能力”。（陈山）
+
+获取更多RSS：
+https://feedx.net 
+https://feedx.site</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://x0.ifengimg.com/ucms/2026_49/F2249C334408C9D14A6A2DF1E0A55CBD63918432_size793_w1035_h582.png"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">凤凰军事</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:58:03.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    存在核攻击误判风险，美海军核巡航导弹项目争议不断
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    12-03 06:41
+
+【环球时报综合报道】美国《防务邮报》网站12月1日透露，雷神公司已获得美国海军一项其他交易授权（OTA）协议，以推进下一代携带核弹头的潜射巡航导弹（SLCM-N）的开发工作。该导弹从研发之初就备受争议，被视为“美国降低核战争门槛的关键武器”。
+
+报道称，雷神公司的先进技术团队将负责完善导弹的设计，整合关键子系统，并为未来的原型演示做好准备。雷神公司先进技术部门负责人科林·韦兰称，“这份合同体现了增强国家威慑力以及扩大应对新兴威胁能力的重要性”，“基于数十年来在巡航导弹研发方面的经验，我们将运用成熟的工程设计、系统集成和测试技术，迅速开发出一种高度可靠的武器系统。”
+据介绍，SLCM-N项目是冷战期间装备的核武装版海基“战斧”巡航导弹的继任者。后者于20世纪80年代部署，射程约2500公里，可由水面舰艇和攻击型核潜艇搭载。由于当时它未被纳入美苏军控条约的限制，赋予了美国一种“规则例外”的灵活核打击能力。2013年美国海军将其退役后，美军内部对于失去这种“灵活核打击能力”念念不忘。在2018年的《核态势评估报告》中，时任特朗普政府提出了SLCM-N项目，计划装备于攻击核潜艇上，意在提供比战略核潜艇更灵活、更分散的前沿存在，同时避免占用水下战略核威慑力量的核心平台。
+但SLCM-N项目从提出之日起就争议巨大。支持者视其为美军必要的核威慑补充，能向盟友和对手发出清晰的信号，且因部署在分散的海军舰艇上而具备较强的生存力。但批评者认为，这种低当量、可前沿部署的核武器降低了核武器的使用门槛，可能被对手视为升级举动，从而使军控谈判复杂化，甚至引发军备竞赛。此外，由于其外观与常规巡航导弹难以区分，存在被对手误判为核攻击、从而引发意外升级的风险。
+拜登政府在2022年《核态势评估报告》中正式提议取消SLCM-N项目，理由是美国海军已经部署的W76-2低当量潜射弹道导弹弹头足以提供“灵活且低当量”的威慑选项，因此SLCM-N项目“不再必要”。美国海军在2023财年预算中更是以“成本与进度被认为不可接受”为由，直接取消了该项目的研发经费。
+然而美国国会在2024财年《国防授权法案》中重新启动了SLCM-N项目。该法案要求五角大楼将其列为重要的国防采购项目，并协同美国国家核安全局共同开发核弹头技术。报道提到，2025年美国海军战略系统项目主管约翰尼·沃尔夫海军中将表示，这种携带核弹头的巡航导弹将扩大美国总统应对“对手有限使用核武器及战略非核攻击”的能力。在2026年3月向国会提交的报告中，美国战略司令部将SLCM-N描述为“低当量、非弹道的战区核武器”，“它能提供更远的射程、更高的灵活性以及更强的生存能力”。（陈山）
+
+获取更多RSS：
+https://feedx.net 
+https://feedx.site
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://news.ifeng.com/c/8yXpe7r8HqX"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="凤凰军事"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">12-03 06:42
+日本在发展远程打击能力的危险道路上又迈出关键一步。据日本《读卖新闻》11月30日报道，日本防卫省计划推进从美国引进空射巡航导弹，从而让运输机可以摇身一变成为“准轰炸机”。如果该计划得以实施，将意味着自卫队拥有远比现在更强的远程打击能力。接受《环球时报》记者采访的中国专家表示，日本在推动运输机“轰炸机化”的道路上谋划已久，这背后的处心积虑值得周边国家保持高度警惕。
+运输机“变身”轰炸机
+报道称，防卫省开始考虑在2029财年引入可由航空自卫队运输机投放的远程导弹。通过从运输机空中发射大量导弹，自卫队所谓的“反击能力”，即攻击对手导弹发射场及其他地点的能力将得到极大提升，威慑力也会得到加强。
+报道称，多名日本政府官员已披露此事，日本政府将在12月发布的修订版“安保三文件”中明确所需的远程导弹数量，防卫省也计划在下一个财政年度的初始预算中申请支付新导弹的费用。
+韩国《朝鲜日报》称，日本此举是效仿美国空军2019年开始推动的“迅龙”计划。根据美军的规划，运输机将搭载载有大量导弹的标准化弹药托盘，后者通过降落伞从空中投放，并在降落过程中完成导弹释放和点火。按照这样的设计，运输机平时执行后勤任务，战时可快速加装托盘系统转变为打击平台，从而在不大幅增加成本的情况下，迅速扩充远程导弹发射平台的数量。
+
+但与美军“迅龙”计划使用的AGM-158 JASSM系列空射巡航导弹不同，日本计划引进的是美国新兴防务企业安杜里尔公司推出的“梭鱼 500”巡航导弹，射程超过920公里。该导弹使用了许多消费级零部件，因此成本低廉，并具备大规模生产的能力。报道提到，防卫省现役有约13架美制C-130运输机（航程约4000公里）和18架国产C-2运输机（航程约7600公里），它们的飞行速度相比战斗机较慢，但可以携带更多弹药，并利用较大的作战半径和远程巡航导弹发动防区外攻击。
+
+《读卖新闻》…</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://x0.ifengimg.com/ucms/2026_49/AAFE30BB31A49FB17B7C9558FCE32A5AE449AEEE_size72_w1035_h582.jpg"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">凤凰军事</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:58:03.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    处心积虑！日本加快发展“准轰炸机”
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    12-03 06:42
+日本在发展远程打击能力的危险道路上又迈出关键一步。据日本《读卖新闻》11月30日报道，日本防卫省计划推进从美国引进空射巡航导弹，从而让运输机可以摇身一变成为“准轰炸机”。如果该计划得以实施，将意味着自卫队拥有远比现在更强的远程打击能力。接受《环球时报》记者采访的中国专家表示，日本在推动运输机“轰炸机化”的道路上谋划已久，这背后的处心积虑值得周边国家保持高度警惕。
+运输机“变身”轰炸机
+报道称，防卫省开始考虑在2029财年引入可由航空自卫队运输机投放的远程导弹。通过从运输机空中发射大量导弹，自卫队所谓的“反击能力”，即攻击对手导弹发射场及其他地点的能力将得到极大提升，威慑力也会得到加强。
+报道称，多名日本政府官员已披露此事，日本政府将在12月发布的修订版“安保三文件”中明确所需的远程导弹数量，防卫省也计划在下一个财政年度的初始预算中申请支付新导弹的费用。
+韩国《朝鲜日报》称，日本此举是效仿美国空军2019年开始推动的“迅龙”计划。根据美军的规划，运输机将搭载载有大量导弹的标准化弹药托盘，后者通过降落伞从空中投放，并在降落过程中完成导弹释放和点火。按照这样的设计，运输机平时执行后勤任务，战时可快速加装托盘系统转变为打击平台，从而在不大幅增加成本的情况下，迅速扩充远程导弹发射平台的数量。
+
+但与美军“迅龙”计划使用的AGM-158 JASSM系列空射巡航导弹不同，日本计划引进的是美国新兴防务企业安杜里尔公司推出的“梭鱼 500”巡航导弹，射程超过920公里。该导弹使用了许多消费级零部件，因此成本低廉，并具备大规模生产的能力。报道提到，防卫省现役有约13架美制C-130运输机（航程约4000公里）和18架国产C-2运输机（航程约7600公里），它们的飞行速度相比战斗机较慢，但可以携带更多弹药，并利用较大的作战半径和远程巡航导弹发动防区外攻击。
+
+《读卖新闻》…
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://news.ifeng.com/c/8yXpe7r8HqY"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="凤凰军事"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">12-03 06:46
+
+【环球时报特约记者 何卫】据路透社11月30日报道，加拿大、乌克兰等9国当天在卢森堡签署创始协定，启动全球首家国际防务银行——“防务、安全与韧性银行”（DSRB）。创始成员为加拿大、阿尔巴尼亚、比利时、希腊、拉脱维亚、卢森堡、罗马尼亚、土耳其和乌克兰。
+
+据加拿大财政部发布的联合声明，该银行授权资本1000亿欧元，目标信用评级为AAA级，预计2027年正式运营。总部设在加拿大，卢森堡设欧洲中心，罗马尼亚和拉脱维亚设区域办事处。银行以成员国主权信用为支撑，在国际市场融资，向成员国政府和防务承包商提供低成本贷款，并为防务供应链中小企业提供融资担保。
+对DSRB来说，资金是直接考验。据路透社报道，该银行实缴资本目标为200亿欧元，但签署创始章程后披露的初始承诺仅略超40亿欧元，缺口明显。加拿大官员伊莎贝尔·于东表示，她已赴葡萄牙、爱沙尼亚和德国游说新成员加入。
+据英国防务行业媒体报道， DSRB资本结构为200亿欧元实缴资本加800亿欧元可调用资本，1000亿欧元是授权框架，并非已到位资金。
+主要经济体缺席使这个“全球首家”防务银行的代表性受质疑。据《卢森堡时报》报道，美国、英国、德国、法国等主要大国迄今均未加入；英国以“性价比不足”为由正式拒绝，转而在荷兰、芬兰和波兰方向推进自身多边防务融资机制。
+路透社称，该倡议“迄今难以获得其他重量级经济体的支持”，创始成员中除加拿大外没有其他七国集团成员。
+争议不止于成员规模。据《卢森堡时报》报道，来自相关国家的130多个民间社会团体发表公开信，呼吁放弃该项目，认为它将“固化一种永久战争经济”，并批评谈判缺乏透明度和公众参与。希腊财长基里亚科斯·皮埃拉卡基斯表示，希腊出资1.21亿欧元参股，旨在强化国家威慑能力，建设有竞争力的防务工业。
+DSRB能否在2027年运营前补足资本并吸引更多成员，将决定这个“全球首家防务银行”的未来：是成为多边防务融资的新支柱，还是停留在少数成员“先行先试”的阶段。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://x0.ifengimg.com/ucms/2026_49/E09E863B787E154D4ACEDBFCD51B3A5DF18B513E_size975_w1035_h582.png"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">凤凰军事</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:58:03.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    固化战争经济？ 加、乌等9国创办全球首家防务银行
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    12-03 06:46
+
+【环球时报特约记者 何卫】据路透社11月30日报道，加拿大、乌克兰等9国当天在卢森堡签署创始协定，启动全球首家国际防务银行——“防务、安全与韧性银行”（DSRB）。创始成员为加拿大、阿尔巴尼亚、比利时、希腊、拉脱维亚、卢森堡、罗马尼亚、土耳其和乌克兰。
+
+据加拿大财政部发布的联合声明，该银行授权资本1000亿欧元，目标信用评级为AAA级，预计2027年正式运营。总部设在加拿大，卢森堡设欧洲中心，罗马尼亚和拉脱维亚设区域办事处。银行以成员国主权信用为支撑，在国际市场融资，向成员国政府和防务承包商提供低成本贷款，并为防务供应链中小企业提供融资担保。
+对DSRB来说，资金是直接考验。据路透社报道，该银行实缴资本目标为200亿欧元，但签署创始章程后披露的初始承诺仅略超40亿欧元，缺口明显。加拿大官员伊莎贝尔·于东表示，她已赴葡萄牙、爱沙尼亚和德国游说新成员加入。
+据英国防务行业媒体报道， DSRB资本结构为200亿欧元实缴资本加800亿欧元可调用资本，1000亿欧元是授权框架，并非已到位资金。
+主要经济体缺席使这个“全球首家”防务银行的代表性受质疑。据《卢森堡时报》报道，美国、英国、德国、法国等主要大国迄今均未加入；英国以“性价比不足”为由正式拒绝，转而在荷兰、芬兰和波兰方向推进自身多边防务融资机制。
+路透社称，该倡议“迄今难以获得其他重量级经济体的支持”，创始成员中除加拿大外没有其他七国集团成员。
+争议不止于成员规模。据《卢森堡时报》报道，来自相关国家的130多个民间社会团体发表公开信，呼吁放弃该项目，认为它将“固化一种永久战争经济”，并批评谈判缺乏透明度和公众参与。希腊财长基里亚科斯·皮埃拉卡基斯表示，希腊出资1.21亿欧元参股，旨在强化国家威慑能力，建设有竞争力的防务工业。
+DSRB能否在2027年运营前补足资本并吸引更多成员，将决定这个“全球首家防务银行”的未来：是成为多边防务融资的新支柱，还是停留在少数成员“先行先试”的阶段。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://news.ifeng.com/c/8yXrInEzNDw"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="凤凰军事"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">12-03 10:03
+【环球网报道 记者 索炎琦】据美国《华盛顿邮报》等媒体12月2日报道，四名消息人士透露，美国总统特朗普已向助手和盟友征询美国国防部长赫格塞思的潜在继任者。报道称，这表明特朗普已经意识到，不受国会欢迎的赫格塞思可能会成为他后两年任期的一个障碍。
+报道具体说，在美国会，已经有一些议员将赫格塞思的去留与特朗普政府提出的国防预算申请以及其他军事优先事项联系起来。多名消息人士称，两党议员都已告知五角大楼高层，赫格塞思的离职——无论是辞职还是被解雇——或许都有助于推动相关谈判的进展。
+
+不过，报道提到，尚不清楚特朗普是否打算更换国防部长。根据消息人士的说法，在佛罗里达州海湖庄园过感恩节假期期间，他曾就美防长潜在继任人选向朋友和顾问征询意见。被提及的人选，包括美国中央情报局局长拉特克利夫、佛州共和党籍州长德桑蒂斯以及阿拉斯加州参议员丹·S·沙利文。
+报道援引一名消息人士的话称，特朗普政府官员已就赫格塞思一事讨论了数周，特朗普向身边人征询意见的行为表明，赫格塞思最终离职似乎已“不可避免”。
+对于上述爆料，《华盛顿邮报》称，白宫发言人奥利维亚·威尔士在一份声明中提到了特朗普和赫格塞思共同完成的一些工作，并称赫格塞思“在领导五角大楼方面做得非常出色”。另一方面，美国国防部发言人肖恩·帕内尔在声明中表示，赫格塞思致力于“在特朗普的整个任期内”继续担任防长职务。
+上月，有美国议员正式提出对赫格塞思的弹劾，共列出8项指控，其中包括未经国会授权对伊朗发动军事行动等。特朗普曾发声支持当时面临弹劾的赫格塞思。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://x0.ifengimg.com/ucms/2026_49/E6942BB74C3689E70F838845B08C90F659AE8EA6_size120_w1035_h582.jpg"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">凤凰军事</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:58:03.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    特朗普已向助手和盟友征询美防长赫格塞思的潜在继任者
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    12-03 10:03
+【环球网报道 记者 索炎琦】据美国《华盛顿邮报》等媒体12月2日报道，四名消息人士透露，美国总统特朗普已向助手和盟友征询美国国防部长赫格塞思的潜在继任者。报道称，这表明特朗普已经意识到，不受国会欢迎的赫格塞思可能会成为他后两年任期的一个障碍。
+报道具体说，在美国会，已经有一些议员将赫格塞思的去留与特朗普政府提出的国防预算申请以及其他军事优先事项联系起来。多名消息人士称，两党议员都已告知五角大楼高层，赫格塞思的离职——无论是辞职还是被解雇——或许都有助于推动相关谈判的进展。
+
+不过，报道提到，尚不清楚特朗普是否打算更换国防部长。根据消息人士的说法，在佛罗里达州海湖庄园过感恩节假期期间，他曾就美防长潜在继任人选向朋友和顾问征询意见。被提及的人选，包括美国中央情报局局长拉特克利夫、佛州共和党籍州长德桑蒂斯以及阿拉斯加州参议员丹·S·沙利文。
+报道援引一名消息人士的话称，特朗普政府官员已就赫格塞思一事讨论了数周，特朗普向身边人征询意见的行为表明，赫格塞思最终离职似乎已“不可避免”。
+对于上述爆料，《华盛顿邮报》称，白宫发言人奥利维亚·威尔士在一份声明中提到了特朗普和赫格塞思共同完成的一些工作，并称赫格塞思“在领导五角大楼方面做得非常出色”。另一方面，美国国防部发言人肖恩·帕内尔在声明中表示，赫格塞思致力于“在特朗普的整个任期内”继续担任防长职务。
+上月，有美国议员正式提出对赫格塞思的弹劾，共列出8项指控，其中包括未经国会授权对伊朗发动军事行动等。特朗普曾发声支持当时面临弹劾的赫格塞思。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://news.ifeng.com/c/8yY81Y7PslY"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="钛媒体：引领未来商业与生活新知"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">地面数据中心扩张长期受限，而芯片产能继续扩张。那时，太空将成为大规模扩张AI算力的主要出路。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://images.tmtpost.com/uploads/images/zhaopian/nuxtpic/change_logo3/og_image.png"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">钛媒体：引领未来商业与生活新知</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:38:11.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    贵3倍也要上天，国际巨头押注太空算力到底在赌什么？
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    地面数据中心扩张长期受限，而芯片产能继续扩张。那时，太空将成为大规模扩张AI算力的主要出路。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.tmtpost.com/8227031.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="RT World News"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">The Gaia space telescope has uncovered 23 previously unknown black holes in the Milky Way, the European Space Agency has announced 
+Read Full Article at RT.com</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://mf.b37mrtl.ru/files/2026.12/thumbnail/6b10558a203027394b544e72.jpg"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">RT World News</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:21:18.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    Astronomers uncover 23 hidden black holes in Milky Way (PHOTOS, VIDEO)
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    The Gaia space telescope has uncovered 23 previously unknown black holes in the Milky Way, the European Space Agency has announced 
+Read Full Article at RT.com
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://rt-english.com/news/649624-dormant-black-holes-milky-way/?utm_source&#x3D;rss&amp;utm_medium&#x3D;rss&amp;utm_campaign&#x3D;RSS"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国新闻周刊--国际"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">近日，美国总统特朗普在感恩节期间指责美国商务部在中期选举前发布了虚假的经济增长数据，并要求立即调查。
+ 
+引发这场风波的，是一组看似对特朗普政府有利的数字。美国商务部下属经济分析局稍早前公布第三季度国内生产总值（GDP）第二次估算，将美国经济年化增长率从此前的3.4％上调至4.3％。
+ 
+按常理，这本应成为特朗普政府宣传经济政绩的利好消息。不过，特朗普却质疑为什么更高的数字没有在11月3日中期选举之前公布，并将数据修订与共和党的选举失利联系起来。更具戏剧性的是，商务部长霍华德·卢特尼克当天发帖庆祝经济增长，称美国经济表现超出预期，特朗普随后还转发了这则帖文的截图。但与此同时，他仍然要求调查选举前公布的3.4％数据。
+ 
+从表面看，这是一场关于GDP数据修订的争议；从更深层次看，它涉及经济增长与选民感受的落差、选举失利后的政治归因，以及总统权力与政府专业机构之间的关系。
+ 
+
+
+
+
+图/视觉中国
+
+
+质疑
+ 
+特朗普的质疑很直接。既然美国经济实际增长达到4.3％，为什么选举前公布的数字只有3.4％？更高的增长率为什么没有提前呈现给选民？回答这两个问题，首先需要了解美国GDP统计制度的基本运行方式。
+ 
+美国经济分析局采取分阶段估算方式，先公布初步数据，再随着企业调查、贸易、库存和消费等资料逐步完善，发布第二次和第三次估算。这一制度旨在兼顾统计的及时性与准确性，让政府、企业和市场能够尽早掌握经济运行状况，同时通过后续数据不断修正初步结果。
+ 
+根据经济分析局的历史资料，1996年至2025年，美国实际GDP初步估算与第二次估算之间的平均绝对修订幅度约为0.5个百分点。此次上调0.9个百分点，确实高于平均水平，但历史上并非没有先例。前摩根大通全球首席经济学家安东尼·陈11月28日对2002年至2026年七次中期选举年份的第三季度GDP数据进行了比较，发现其中六次出现上调，一次保持…</template>
+
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国新闻周刊--国际</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:20:55.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    特朗普，愤怒“打假”
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    近日，美国总统特朗普在感恩节期间指责美国商务部在中期选举前发布了虚假的经济增长数据，并要求立即调查。
+ 
+引发这场风波的，是一组看似对特朗普政府有利的数字。美国商务部下属经济分析局稍早前公布第三季度国内生产总值（GDP）第二次估算，将美国经济年化增长率从此前的3.4％上调至4.3％。
+ 
+按常理，这本应成为特朗普政府宣传经济政绩的利好消息。不过，特朗普却质疑为什么更高的数字没有在11月3日中期选举之前公布，并将数据修订与共和党的选举失利联系起来。更具戏剧性的是，商务部长霍华德·卢特尼克当天发帖庆祝经济增长，称美国经济表现超出预期，特朗普随后还转发了这则帖文的截图。但与此同时，他仍然要求调查选举前公布的3.4％数据。
+ 
+从表面看，这是一场关于GDP数据修订的争议；从更深层次看，它涉及经济增长与选民感受的落差、选举失利后的政治归因，以及总统权力与政府专业机构之间的关系。
+ 
+
+
+
+
+图/视觉中国
+
+
+质疑
+ 
+特朗普的质疑很直接。既然美国经济实际增长达到4.3％，为什么选举前公布的数字只有3.4％？更高的增长率为什么没有提前呈现给选民？回答这两个问题，首先需要了解美国GDP统计制度的基本运行方式。
+ 
+美国经济分析局采取分阶段估算方式，先公布初步数据，再随着企业调查、贸易、库存和消费等资料逐步完善，发布第二次和第三次估算。这一制度旨在兼顾统计的及时性与准确性，让政府、企业和市场能够尽早掌握经济运行状况，同时通过后续数据不断修正初步结果。
+ 
+根据经济分析局的历史资料，1996年至2025年，美国实际GDP初步估算与第二次估算之间的平均绝对修订幅度约为0.5个百分点。此次上调0.9个百分点，确实高于平均水平，但历史上并非没有先例。前摩根大通全球首席经济学家安东尼·陈11月28日对2002年至2026年七次中期选举年份的第三季度GDP数据进行了比较，发现其中六次出现上调，一次保持…
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="http://news.inewsweek.cn/world/2026-12-03/33450.shtml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国新闻周刊--社会"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">《超级罕见！国家一级保护动物云豹现身石渠！》，12月1日，四川省甘孜州文旅、融媒体等多个部门账号发文称，当地石渠县林草局于近期开展红外相机回收整理工作时，发现了国家一级保护动物云豹的清晰野外影像。
+ 
+文章公布了两张由正科乡地理孔村村民提供的“云豹”红外照片，显示拍摄时间为今年9月28日下午2点56分。“云豹生性隐秘，野外极难监测。石渠以高寒草原、高山裸岩生境为主，并非云豹传统典型分布区，本次监测发现十分罕见，科研价值突出。”
+ 
+
+
+
+
+甘孜官方发文称，发现云豹野外影像
+ 
+据公开资料，云豹是食肉目猫科云豹属哺乳动物，被列入《世界自然保护联盟濒危物种红色名录》，同时是我国国家一级保护动物。
+ 
+地理孔村素有“猫科动物之乡”之称，但此次发布的照片却遭遇了真实性质疑。有网友对比认为，两张图片中的动物外貌不一致，而且也不符合云豹的体态特征。也有网友将照片上传至国家反诈中心APP“AI内容鉴定”功能，结果显示“图像含AI生成痕迹”。
+ 
+
+
+
+
+图/国家反诈中心APP“AI内容鉴定”结果
+ 
+12月2日，中国新闻周刊联系到石渠县林草局，工作人员多次表示，两张图片绝非AI 合成。不过，上级林草部门研判认为，仅凭现有素材无法确定该物种就是云豹。目前，他们正前往正科乡地理孔村，一是核实村民提供的红外影像资料真实性，二是布设更多的红外相机点位，进一步收集图像资料。“照片确实是真实存在的，但云豹的说法不是很准确，得进一步认证核实，才能确定到底是什么物种”。
+ 
+“红外照片是一周前从一个村民手上收回来的”，上述工作人员回忆，该村民是地理孔村一位野生动物爱好者，平时会在野外布设红外相机来观察动物。发现这组照片后，便上报给了石渠县林草局。“他说就是从相机里导出来的，他连普通话都说得不流畅，更不要说会用AI工具了”。
+ 
+
+
+
+
+网友对比认为，两张动物的形态不一致 图/网络
+ 
+该工作人员还透露，据他了解，村民使用的红外相机是由外地摄影爱好者赠送。林草局收到照片后，除了向村民本人核实，还咨询了一位从事野生动物保护工作的专家，“这个专家说很符合云豹的特征，我们觉得云豹本来不会分布在这里，但有了这个重大发现，肯定是很开心的，就写了这篇宣传稿”。
+ 
+中国新闻周刊提出查看该村民上报的原始素材及聊天记录，或直接联系村民本人进行求证，均被工作人员婉拒。“林草局肯定是不敢造假的，我们现在先去核实，有结果会第一时间上报。如果确实有问题，该追责追责，该处罚处罚”。
+ 
+甘孜州林草局相关负责人也表示，目前正在核实涉事图片的真实性。据了解，石渠县林草局在得到一手素材后，未向甘孜州林草系统求证核实，他们发现相关报道和质疑后，已经启动了复核程序，后续若有权威结论，将会第一时间对外公布。
+ 
+“从外形看，世界上就没有这样的猫科动物”，动保专家、猫盟负责人宋大昭表示，除了照片真实性存疑，云豹总体上是分布于热带到亚热带常绿阔叶林的一种猫科动物，位于青藏高原高海拔地带的石渠县不属于云豹的分布区。
+ 
+值得关注的是，就在1个多月前，甘孜文旅官方也曾发布一则消息，称“石渠县惊现疑似白化荒漠猫生物”。不少网友表示，照片实际上就是一只白色的普通家猫。被质疑后，当地删除了相关报道。
+ 
+对此，甘孜州和石渠县林草局均表示，该消息并非由他们林草系统发布，因此无法核实真实性，也不清楚后续调查和处理情况。
+ 
+甘孜州林草局相关负责人和石渠县林草局工作人员在接受采访时均提到，目前，当地野生动物保护工作面临基层力量薄弱、技术人才不足等问题。尽管地理孔村素有“猫科动物之乡”之称，但依然缺乏能精准判断稀少猫科动物的权威专家，“甘孜州的动物类专家太少了，我们也在努力想办法，看能不能依托上级或其他地方建立专家库，或者提高基层野保人员的专业性”。
+ 
+记者：王春晓
+ 
+编辑：刘汨</template>
+
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国新闻周刊--社会</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:19:27.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    文旅部门发文称：“罕见！拍到国家一级濒危保护动物”，被网友打假怀疑是生成图像，动保专家：世界上没有这样的动物
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    《超级罕见！国家一级保护动物云豹现身石渠！》，12月1日，四川省甘孜州文旅、融媒体等多个部门账号发文称，当地石渠县林草局于近期开展红外相机回收整理工作时，发现了国家一级保护动物云豹的清晰野外影像。
+ 
+文章公布了两张由正科乡地理孔村村民提供的“云豹”红外照片，显示拍摄时间为今年9月28日下午2点56分。“云豹生性隐秘，野外极难监测。石渠以高寒草原、高山裸岩生境为主，并非云豹传统典型分布区，本次监测发现十分罕见，科研价值突出。”
+ 
+
+
+
+
+甘孜官方发文称，发现云豹野外影像
+ 
+据公开资料，云豹是食肉目猫科云豹属哺乳动物，被列入《世界自然保护联盟濒危物种红色名录》，同时是我国国家一级保护动物。
+ 
+地理孔村素有“猫科动物之乡”之称，但此次发布的照片却遭遇了真实性质疑。有网友对比认为，两张图片中的动物外貌不一致，而且也不符合云豹的体态特征。也有网友将照片上传至国家反诈中心APP“AI内容鉴定”功能，结果显示“图像含AI生成痕迹”。
+ 
+
+
+
+
+图/国家反诈中心APP“AI内容鉴定”结果
+ 
+12月2日，中国新闻周刊联系到石渠县林草局，工作人员多次表示，两张图片绝非AI 合成。不过，上级林草部门研判认为，仅凭现有素材无法确定该物种就是云豹。目前，他们正前往正科乡地理孔村，一是核实村民提供的红外影像资料真实性，二是布设更多的红外相机点位，进一步收集图像资料。“照片确实是真实存在的，但云豹的说法不是很准确，得进一步认证核实，才能确定到底是什么物种”。
+ 
+“红外照片是一周前从一个村民手上收回来的”，上述工作人员回忆，该村民是地理孔村一位野生动物爱好者，平时会在野外布设红外相机来观察动物。发现这组照片后，便上报给了石渠县林草局。“他说就是从相机里导出来的，他连普通话都说得不流畅，更不要说会用AI工具了”。
+ 
+
+
+
+
+网友对比认为，两张动物的形态不一致 图/网络
+ 
+该工作人员还透露，据他了解，村民使用的红外相机是由外地摄影爱好者赠送。林草局收到照片后，除了向村民本人核实，还咨询了一位从事野生动物保护工作的专家，“这个专家说很符合云豹的特征，我们觉得云豹本来不会分布在这里，但有了这个重大发现，肯定是很开心的，就写了这篇宣传稿”。
+ 
+中国新闻周刊提出查看该村民上报的原始素材及聊天记录，或直接联系村民本人进行求证，均被工作人员婉拒。“林草局肯定是不敢造假的，我们现在先去核实，有结果会第一时间上报。如果确实有问题，该追责追责，该处罚处罚”。
+ 
+甘孜州林草局相关负责人也表示，目前正在核实涉事图片的真实性。据了解，石渠县林草局在得到一手素材后，未向甘孜州林草系统求证核实，他们发现相关报道和质疑后，已经启动了复核程序，后续若有权威结论，将会第一时间对外公布。
+ 
+“从外形看，世界上就没有这样的猫科动物”，动保专家、猫盟负责人宋大昭表示，除了照片真实性存疑，云豹总体上是分布于热带到亚热带常绿阔叶林的一种猫科动物，位于青藏高原高海拔地带的石渠县不属于云豹的分布区。
+ 
+值得关注的是，就在1个多月前，甘孜文旅官方也曾发布一则消息，称“石渠县惊现疑似白化荒漠猫生物”。不少网友表示，照片实际上就是一只白色的普通家猫。被质疑后，当地删除了相关报道。
+ 
+对此，甘孜州和石渠县林草局均表示，该消息并非由他们林草系统发布，因此无法核实真实性，也不清楚后续调查和处理情况。
+ 
+甘孜州林草局相关负责人和石渠县林草局工作人员在接受采访时均提到，目前，当地野生动物保护工作面临基层力量薄弱、技术人才不足等问题。尽管地理孔村素有“猫科动物之乡”之称，但依然缺乏能精准判断稀少猫科动物的权威专家，“甘孜州的动物类专家太少了，我们也在努力想办法，看能不能依托上级或其他地方建立专家库，或者提高基层野保人员的专业性”。
+ 
+记者：王春晓
+ 
+编辑：刘汨
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="http://news.inewsweek.cn/society/2026-12-03/33449.shtml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国经济时报"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">据中央纪委国家监委驻中国石化纪检监察组、四川省纪委监委消息：中国石化西南油气分公司原副总经理卢秀军涉嫌严重违纪违法，目前正接受中央纪委国家监委驻中国石化纪检监察组纪律审查和四川省广安市监察委员会监察调查。
+（中央纪委国家监委驻中国石化纪检监察组、四川省纪委监委）
+来源：中央纪委国家监委网站
+总  监  制丨
+      杨玉洋
+      车海刚
+    
+监  制丨
+      陈 波  刘卫民
+    
+审  核丨陈姝含发  布丨胡 娜
+特别声明：以上内容(如有图片或视频亦包括在内)为自媒体平台“网易号”用户上传并发布，本平台仅提供信息存储服务。
+Notice: The content above (including the pictures and videos if any) is uploaded and posted by a user of NetEase Hao, which is a social media platform and only provides information storage services.</template>
+
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国经济时报</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:02:27.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    涉嫌严重违纪违法，卢秀军被查
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    据中央纪委国家监委驻中国石化纪检监察组、四川省纪委监委消息：中国石化西南油气分公司原副总经理卢秀军涉嫌严重违纪违法，目前正接受中央纪委国家监委驻中国石化纪检监察组纪律审查和四川省广安市监察委员会监察调查。
+（中央纪委国家监委驻中国石化纪检监察组、四川省纪委监委）
+来源：中央纪委国家监委网站
+总  监  制丨
+      杨玉洋
+      车海刚
+    
+监  制丨
+      陈 波  刘卫民
+    
+审  核丨陈姝含发  布丨胡 娜
+特别声明：以上内容(如有图片或视频亦包括在内)为自媒体平台“网易号”用户上传并发布，本平台仅提供信息存储服务。
+Notice: The content above (including the pictures and videos if any) is uploaded and posted by a user of NetEase Hao, which is a social media platform and only provides information storage services.
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.163.com/dy/article/LD7I1A1M0512D71I.html?spss&#x3D;dy_author"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中国经济时报"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">■中国经济时报记者  王晶晶
+为深入贯彻习近平总书记关于减贫脱贫的重要论述精神，落实国家“十五五”规划纲要关于完善常态化帮扶机制工作部署，发挥粤港澳大湾区消费市场优势，激发各方面力量积极参与消费帮扶，带动特色产业发展和农民增收，12月2日，由中华全国供销合作总社与广东省人民政府主办，财政部、农业农村部、中华全国总工会、广州市人民政府协办，中国供销集团、广东省供销合作社、中国供销电子商务有限公司承办的“832平台”帮扶地区农副产品产销对接活动（2026）在广东省广州市开幕。
+中华全国供销合作总社党组成员、理事会副主任徐光洪，广东省人民政府党组成员陈良贤出席开幕式并致辞。中国农业银行党委委员、副行长孟范君，广东省广州市人民政府副市长赵国生，财政部、农业农村部、中华全国总工会等中央和国家机关有关司局负责同志，中央及地方有关采购单位代表，有关省级财政、农业农村、供销合作社等单位负责同志，广东省内有关采购单位代表，相关帮扶县人民政府和供销合作社等单位代表，“832平台”供应商代表等参加开幕式。中华全国供销合作总社监事会副主任葛书院主持开幕式。
+徐光洪指出，“832平台”上线以来，始终坚持帮扶属性、公益属性，在各方面的关心支持和共同努力下，平台稳步发展、规范运营、持续做优。目前，“832平台”在售商品超56万款，累计已完结成交额超680亿元，在助力巩固拓展脱贫攻坚成果、促进乡村产业振兴等方面取得了明显成效、发挥了积极作用。全国供销合作总社将以此次产销对接活动为契机，深入贯彻习近平总书记重要指示精神，认真落实党中央、国务院决策部署，提升“832平台”运营服务水平，更好带动帮扶地区农民群众增收致富，为加快农业农村现代化、扎实推进乡村全面振兴作出新的更大贡献。
+陈良贤在致辞中表示，广东省委、省政府深入贯彻习近平总书记、党中央重要部署，主动担当作为，发挥经济大省和粤港澳大湾区超大市场规模优势，…</template>
+
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中国经济时报</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T03:01:59.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    “832平台”帮扶地区农副产品产销对接活动（2026）在粤开幕 签约总金额1.4亿元
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    ■中国经济时报记者  王晶晶
+为深入贯彻习近平总书记关于减贫脱贫的重要论述精神，落实国家“十五五”规划纲要关于完善常态化帮扶机制工作部署，发挥粤港澳大湾区消费市场优势，激发各方面力量积极参与消费帮扶，带动特色产业发展和农民增收，12月2日，由中华全国供销合作总社与广东省人民政府主办，财政部、农业农村部、中华全国总工会、广州市人民政府协办，中国供销集团、广东省供销合作社、中国供销电子商务有限公司承办的“832平台”帮扶地区农副产品产销对接活动（2026）在广东省广州市开幕。
+中华全国供销合作总社党组成员、理事会副主任徐光洪，广东省人民政府党组成员陈良贤出席开幕式并致辞。中国农业银行党委委员、副行长孟范君，广东省广州市人民政府副市长赵国生，财政部、农业农村部、中华全国总工会等中央和国家机关有关司局负责同志，中央及地方有关采购单位代表，有关省级财政、农业农村、供销合作社等单位负责同志，广东省内有关采购单位代表，相关帮扶县人民政府和供销合作社等单位代表，“832平台”供应商代表等参加开幕式。中华全国供销合作总社监事会副主任葛书院主持开幕式。
+徐光洪指出，“832平台”上线以来，始终坚持帮扶属性、公益属性，在各方面的关心支持和共同努力下，平台稳步发展、规范运营、持续做优。目前，“832平台”在售商品超56万款，累计已完结成交额超680亿元，在助力巩固拓展脱贫攻坚成果、促进乡村产业振兴等方面取得了明显成效、发挥了积极作用。全国供销合作总社将以此次产销对接活动为契机，深入贯彻习近平总书记重要指示精神，认真落实党中央、国务院决策部署，提升“832平台”运营服务水平，更好带动帮扶地区农民群众增收致富，为加快农业农村现代化、扎实推进乡村全面振兴作出新的更大贡献。
+陈良贤在致辞中表示，广东省委、省政府深入贯彻习近平总书记、党中央重要部署，主动担当作为，发挥经济大省和粤港澳大湾区超大市场规模优势，…
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.163.com/dy/article/LD7I0DSS0512D71I.html?spss&#x3D;dy_author"
                     target="_blank"
                     rel="noopener noreferrer"
                     @click.stop
@@ -2527,6 +3994,67 @@ Q：下海 5000 多万年，为什么鲸鱼没有进化出鳃？
                 </div>
               </article>
               <article
+                data-src="钛媒体：引领未来商业与生活新知"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">旧时代的成功，不能让他们少走一步新路。</template>
+
+                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
+                  <img
+                    src="https://images.tmtpost.com/uploads/images/zhaopian/nuxtpic/change_logo3/og_image.png"
+                    alt=""
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    onerror="this.parentElement.style.display='none'"
+                  />
+                </div>
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">钛媒体：引领未来商业与生活新知</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T02:54:45.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    从万亿参数到养鸡，互联网大佬们的AI三年
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    旧时代的成功，不能让他们少走一步新路。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="https://www.tmtpost.com/8226308.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
                 data-src="中国新闻周刊--经济"
                 x-show="active === 'all' || active === $el.dataset.src"
                 x-transition:enter="transition ease-out duration-200"
@@ -2618,6 +4146,162 @@ Q：下海 5000 多万年，为什么鲸鱼没有进化出鳃？
                   <!-- Read link – @click.stop so the card click doesn't also fire -->
                   <a
                     href="http://news.inewsweek.cn/finance/2026-12-03/33447.shtml"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中科院物理所"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">他，58岁。二十来岁那年，视网膜色素变性把他眼里的感光细胞一个一个弄死。先是天黑看不清，接着视野越缩越小，像隔着一道门缝看世界，而那道门缝还在不断收窄。不到三十岁，他的世界全黑了。这一黑，就是三十多年</template>
+
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中科院物理所</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T02:38:27.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    它，是太空常客，没有眼睛，却能帮助失明者重见光明，还能助攻人类闯火星！
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    他，58岁。二十来岁那年，视网膜色素变性把他眼里的感光细胞一个一个弄死。先是天黑看不清，接着视野越缩越小，像隔着一道门缝看世界，而那道门缝还在不断收窄。不到三十岁，他的世界全黑了。这一黑，就是三十多年
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="http://mp.weixin.qq.com/s?__biz&#x3D;MzAwNTA5NTYxOA&#x3D;&#x3D;&amp;mid&#x3D;2651596866&amp;idx&#x3D;1&amp;sn&#x3D;fcb0721d3ed76abc0f3f4290cb7516f2&amp;chksm&#x3D;81a9b335723e430b905d76337d9218d7b7cd93c41c22772b68e00e8b708ccad6bd28a702be28&amp;scene&#x3D;0&amp;xtrack&#x3D;1#rd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中科院物理所"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">现代物理学认为，自然界存在四种基本力：引力、电磁力、弱核力和强核力。（物理学家通常称之为“相互作用”而非“力”，但这里我采用大家更熟悉、更生动的说法。）每一种力都在我们对世界的描述中扮演着重要的角色。</template>
+
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中科院物理所</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T02:38:27.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    等了36年，任意子终获实验证据：量子统计才是真正的“第五种力”
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    现代物理学认为，自然界存在四种基本力：引力、电磁力、弱核力和强核力。（物理学家通常称之为“相互作用”而非“力”，但这里我采用大家更熟悉、更生动的说法。）每一种力都在我们对世界的描述中扮演着重要的角色。
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="http://mp.weixin.qq.com/s?__biz&#x3D;MzAwNTA5NTYxOA&#x3D;&#x3D;&amp;mid&#x3D;2651596866&amp;idx&#x3D;2&amp;sn&#x3D;d45fe920ad616d6cafe0aeced5aea731&amp;chksm&#x3D;81ba1cdcc2e8dca7af8a6936f1eb6f47174f2418ee63829ca720c4f94e023c6f73e1f8d1635f&amp;scene&#x3D;0&amp;xtrack&#x3D;1#rd"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
+                  >
+                    阅读原文
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+              <article
+                data-src="中科院物理所"
+                x-show="active === 'all' || active === $el.dataset.src"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
+                @click="selectArticle($el)"
+                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
+                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
+                style="display:flex;"
+              >
+                <!-- Hidden description store for the detail panel -->
+                <template class="desc-data">给 地 球 称 重 ？如果现在让你给地球称一下重量，你会怎么办？找一台足够大的秤，把地球放上去？听起来像是在开玩笑，地球这么大，显然不可能真的放到一台秤上。但科学家确实有办法研究地球的质量变化。他们把</template>
+
+
+                <div class="p-4 flex flex-col flex-1 gap-2">
+                  <!-- Source + Date meta -->
+                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
+                    <span class="truncate font-medium">中科院物理所</span>
+                    <span class="flex-shrink-0 opacity-50">·</span>
+                    <time
+                      class="flex-shrink-0 js-offset-date"
+                      data-offset-date="2026-12-03"
+                      datetime="2026-12-03T02:38:27.000Z"
+                    >2026-12-03</time>
+                  </div>
+
+                  <!-- Title -->
+                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    没有秤，怎么给地球称重？科学家把答案送上了太空
+                  </h3>
+
+                  <!-- Description preview -->
+                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
+                    给 地 球 称 重 ？如果现在让你给地球称一下重量，你会怎么办？找一台足够大的秤，把地球放上去？听起来像是在开玩笑，地球这么大，显然不可能真的放到一台秤上。但科学家确实有办法研究地球的质量变化。他们把
+                  </p>
+
+                  <!-- Read link – @click.stop so the card click doesn't also fire -->
+                  <a
+                    href="http://mp.weixin.qq.com/s?__biz&#x3D;MzAwNTA5NTYxOA&#x3D;&#x3D;&amp;mid&#x3D;2651596866&amp;idx&#x3D;3&amp;sn&#x3D;ceac35643afa04f6303f7b1fefcdc0df&amp;chksm&#x3D;8149e782a87efdb020cbd5d7978ea69de7d4e02e4dac28d268818591e87b0c4e6e6619c343ec&amp;scene&#x3D;0&amp;xtrack&#x3D;1#rd"
                     target="_blank"
                     rel="noopener noreferrer"
                     @click.stop
@@ -82185,64 +83869,6 @@ Read Full Article at RT.com
                 </div>
               </article>
               <article
-                data-src="竹新社 - Telegram Channel"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">两名意大利公民11月26日在伊朗对科威特的袭击中死亡。
-死者来自德国军工企业莱茵金属有限公司，当时正在科威特的一个防空设施上维护天线。数架伊朗无人机袭击，随后发生剧烈爆炸。
-伊朗尚未就此事表态。
-（CNN）</template>
-
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">竹新社 - Telegram Channel</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-27"
-                      datetime="2026-11-26T16:09:05.000Z"
-                    >2026-11-27</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    两名意大利公民11月26日在伊朗对科威特的袭击中死亡。
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    两名意大利公民11月26日在伊朗对科威特的袭击中死亡。
-死者来自德国军工企业莱茵金属有限公司，当时正在科威特的一个防空设施上维护天线。数架伊朗无人机袭击，随后发生剧烈爆炸。
-伊朗尚未就此事表态。
-（CNN）
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://t.me/tnews365/35811"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
                 data-src="文章總匯 - 國家地理雜誌官方網站｜探索自然、科學與文化的最佳權"
                 x-show="active === 'all' || active === $el.dataset.src"
                 x-transition:enter="transition ease-out duration-200"
@@ -82321,452 +83947,6 @@ Dimorphos 直徑 151 公尺，繞著直徑 730 公尺的 Didymos 運行。目前
                   <!-- Read link – @click.stop so the card click doesn't also fire -->
                   <a
                     href="https://www.natgeomedia.com/science/article/content-19592.html"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
-                data-src="差评X.PIN"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">今天是 11 月 26 日，农历十月十八。</template>
-
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">差评X.PIN</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-27"
-                      datetime="2026-11-26T16:00:00.000Z"
-                    >2026-11-27</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    爱奇艺退市危机，英伟达暂停向东南亚四国交付AI服务器，“独立”微信音乐上线，蔡磊回应已进入渐冻症终末期，这是今天的其他大新闻！
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    今天是 11 月 26 日，农历十月十八。
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://mp.weixin.qq.com/s?__biz&#x3D;MzA5NDc1NzQ4MA&#x3D;&#x3D;&amp;mid&#x3D;2654710958&amp;idx&#x3D;6&amp;sn&#x3D;3973dfd34626cd6ed5fe6e642892585e"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
-                data-src="差评X.PIN"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">聊一聊 2026-11-27 00:00 浙江
-
-
-
-跳转微信打开</template>
-
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">差评X.PIN</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-27"
-                      datetime="2026-11-26T16:00:00.000Z"
-                    >2026-11-27</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    聊一聊：说说你用了最久的网名。
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    聊一聊 2026-11-27 00:00 浙江
-
-
-
-跳转微信打开
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://mp.weixin.qq.com/s?__biz&#x3D;MzA5NDc1NzQ4MA&#x3D;&#x3D;&amp;mid&#x3D;2654710958&amp;idx&#x3D;5&amp;sn&#x3D;ffaad7c008fb596347ef4d34406887c5"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
-                data-src="差评X.PIN"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">给车熏出 pm2.5 超标了都。</template>
-
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">差评X.PIN</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-27"
-                      datetime="2026-11-26T16:00:00.000Z"
-                    >2026-11-27</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    今日最佳：我们不说口臭，我们说：
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    给车熏出 pm2.5 超标了都。
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://mp.weixin.qq.com/s?__biz&#x3D;MzA5NDc1NzQ4MA&#x3D;&#x3D;&amp;mid&#x3D;2654710958&amp;idx&#x3D;4&amp;sn&#x3D;a8ec1472ae443928c6c939882b8d9f3c"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
-                data-src="差评X.PIN"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">不得不说，跑车还是得看你保时捷叔叔。</template>
-
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">差评X.PIN</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-27"
-                      datetime="2026-11-26T16:00:00.000Z"
-                    >2026-11-27</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    全新保时捷718，是911的油改电？
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    不得不说，跑车还是得看你保时捷叔叔。
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://mp.weixin.qq.com/s?__biz&#x3D;MzA5NDc1NzQ4MA&#x3D;&#x3D;&amp;mid&#x3D;2654710958&amp;idx&#x3D;3&amp;sn&#x3D;ef445b33334be12e004bccb1f672b584"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
-                data-src="差评X.PIN"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">逆风翻盘。</template>
-
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">差评X.PIN</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-27"
-                      datetime="2026-11-26T16:00:00.000Z"
-                    >2026-11-27</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    17岁的B站，凭什么还能让4亿人上头？
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    逆风翻盘。
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://mp.weixin.qq.com/s?__biz&#x3D;MzA5NDc1NzQ4MA&#x3D;&#x3D;&amp;mid&#x3D;2654710958&amp;idx&#x3D;2&amp;sn&#x3D;b324c73c55a6354db2ea74a117d71616"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
-                data-src="差评X.PIN"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">不速也不达？</template>
-
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">差评X.PIN</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-27"
-                      datetime="2026-11-26T16:00:00.000Z"
-                    >2026-11-27</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    海外车企们开始自救，第一步是造“速成车”。
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    不速也不达？
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://mp.weixin.qq.com/s?__biz&#x3D;MzA5NDc1NzQ4MA&#x3D;&#x3D;&amp;mid&#x3D;2654710958&amp;idx&#x3D;1&amp;sn&#x3D;da090bb19ad1309e4a16a57428226048"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
-                data-src="RT World News"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">Weeks after winning a parliamentary election, last month’s street activists are pursuing a major increase in defense spending 
-Read Full Article at RT.com</template>
-
-                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
-                  <img
-                    src="https://mf.b37mrtl.ru/files/2026.11/thumbnail/6b084e8785f540326f567beb.jpg"
-                    alt=""
-                    loading="lazy"
-                    class="w-full h-full object-cover"
-                    onerror="this.parentElement.style.display='none'"
-                  />
-                </div>
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">RT World News</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-26"
-                      datetime="2026-11-26T15:25:33.000Z"
-                    >2026-11-26</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    From street protests to arms race: Why Serbia’s new elites want more guns
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    Weeks after winning a parliamentary election, last month’s street activists are pursuing a major increase in defense spending 
-Read Full Article at RT.com
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://rt-english.com/news/649392-serbia-elites-arms-race/?utm_source&#x3D;rss&amp;utm_medium&#x3D;rss&amp;utm_campaign&#x3D;RSS"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    @click.stop
-                    class="read-link mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#ff8fb1] hover:text-[#e8649a] transition-colors w-fit"
-                  >
-                    阅读原文
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-                    </svg>
-                  </a>
-                </div>
-              </article>
-              <article
-                data-src="RT World News"
-                x-show="active === 'all' || active === $el.dataset.src"
-                x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 scale-95"
-                x-transition:enter-end="opacity-100 scale-100"
-                @click="selectArticle($el)"
-                :class="selectedArticle && selectedArticle.el === $el ? 'ring-2 ring-[#ffb1c5] ring-offset-1 shadow-md' : ''"
-                class="bg-white rounded-2xl border border-[#fde8f2] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer"
-                style="display:flex;"
-              >
-                <!-- Hidden description store for the detail panel -->
-                <template class="desc-data">USAID files show the Soros-backed Global Disinformation Index called to restrict online media in Moldova, Armenia, and Zambia 
-Read Full Article at RT.com</template>
-
-                <div class="h-44 overflow-hidden flex-shrink-0 bg-[#fde8f2]">
-                  <img
-                    src="https://mf.b37mrtl.ru/files/2026.11/thumbnail/6b08473185f5402fb35697d9.jpg"
-                    alt=""
-                    loading="lazy"
-                    class="w-full h-full object-cover"
-                    onerror="this.parentElement.style.display='none'"
-                  />
-                </div>
-
-                <div class="p-4 flex flex-col flex-1 gap-2">
-                  <!-- Source + Date meta -->
-                  <div class="flex items-center gap-1.5 text-[11px] text-[#b88aaa] min-w-0">
-                    <span class="truncate font-medium">RT World News</span>
-                    <span class="flex-shrink-0 opacity-50">·</span>
-                    <time
-                      class="flex-shrink-0 js-offset-date"
-                      data-offset-date="2026-11-26"
-                      datetime="2026-11-26T15:06:00.000Z"
-                    >2026-11-26</time>
-                  </div>
-
-                  <!-- Title -->
-                  <h3 class="card-title font-bold text-[#2d2d2d] text-sm leading-snug" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    Content control: How USAID and Soros-funded liberals suppressed ‘pro-Russian narratives’
-                  </h3>
-
-                  <!-- Description preview -->
-                  <p class="text-xs text-[#777777] leading-relaxed flex-1" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    USAID files show the Soros-backed Global Disinformation Index called to restrict online media in Moldova, Armenia, and Zambia 
-Read Full Article at RT.com
-                  </p>
-
-                  <!-- Read link – @click.stop so the card click doesn't also fire -->
-                  <a
-                    href="https://rt-english.com/news/649391-usaid-gdi-suppress-russia-narratives/?utm_source&#x3D;rss&amp;utm_medium&#x3D;rss&amp;utm_campaign&#x3D;RSS"
                     target="_blank"
                     rel="noopener noreferrer"
                     @click.stop
@@ -91454,25 +92634,25 @@ CHAMPS劉:行，知道了，还有一跌
           </main>
         </div>
 
-        <!-- ===== Right Detail Panel ===== -->
+        <!-- ===== Mobile detail panel: full-screen sheet ===== -->
         <div
-          class="detail-panel fixed inset-y-0 right-0 z-40 w-full sm:w-[420px] flex flex-col bg-[#fff9f9] border-l border-[#fddaeb] shadow-xl transition-transform duration-300 ease-in-out translate-x-full"
+          class="detail-panel lg:hidden fixed inset-y-0 right-0 z-40 w-full flex flex-col bg-[#fff9f9] border-l border-[#fddaeb] shadow-xl transition-transform duration-300 ease-in-out"
           :class="detailOpen ? 'translate-x-0' : 'translate-x-full'"
-          style="display:flex;"
+          x-cloak
         >
+          <!-- Floating back button: right-middle, within thumb reach -->
+          <button
+            @click="closeDetail()"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-12 h-12 rounded-full bg-white/90 backdrop-blur border border-[#f9c8e0] shadow-lg text-[#e8649a] hover:bg-[#fdd8eb] active:scale-95 transition-all"
+            aria-label="返回"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+
           <!-- Panel header -->
           <div class="flex items-center gap-3 px-4 py-3 border-b border-[#fddaeb] flex-shrink-0 bg-[#fff9f9]">
-            <!-- Back button: only meaningful on mobile/tablet -->
-            <button
-              @click="detailOpen = false"
-              class="lg:hidden flex items-center gap-1 text-sm text-[#e8649a] font-medium hover:text-[#c94f82] transition-colors"
-              aria-label="返回"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-              </svg>
-              返回
-            </button>
             <span class="text-sm font-semibold text-[#e8649a]">文章详情</span>
           </div>
 
@@ -91501,7 +92681,8 @@ CHAMPS劉:行，知道了，还有一跌
               />
             </div>
 
-            <div class="p-5 flex flex-col gap-4 flex-1">
+            <!-- pr-16 leaves a gutter for the floating back button -->
+            <div class="p-5 pr-16 flex flex-col gap-4 flex-1">
               <!-- Meta: source · date -->
               <div class="flex items-center gap-2 text-xs text-[#b88aaa] flex-wrap">
                 <span class="font-medium" x-text="selectedArticle?.source || ''"></span>
@@ -91543,6 +92724,110 @@ CHAMPS劉:行，知道了，还有一跌
         </div>
 
       </div><!-- end content area -->
+
+      <!-- ===== Desktop detail modal: centered card + prev/next arrows ===== -->
+      <div
+        x-show="detailOpen"
+        x-cloak
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="hidden lg:flex fixed inset-0 z-50 items-center justify-center"
+      >
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/40" @click="closeDetail()"></div>
+
+        <!-- Card with side navigation -->
+        <div class="relative z-10 flex items-center justify-center gap-4 w-full h-full px-6 py-8">
+          <!-- Previous article -->
+          <button
+            @click.stop="prevArticle()"
+            class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-white shadow-lg border border-[#f9c8e0] text-[#e8649a] hover:bg-[#fdd8eb] hover:scale-105 active:scale-95 transition-all"
+            aria-label="上一篇"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+
+          <!-- Detail card -->
+          <article class="relative bg-[#fff9f9] rounded-2xl border border-[#fde8f2] shadow-2xl w-full max-w-3xl max-h-[85vh] overflow-y-auto overscroll-contain">
+            <!-- Close -->
+            <button
+              @click="closeDetail()"
+              class="absolute right-3 top-3 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-white/90 border border-[#f9c8e0] text-[#c47aa0] hover:text-[#e8649a] hover:bg-[#fdd8eb] transition-colors"
+              aria-label="关闭"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+
+            <!-- Hero image -->
+            <div x-show="selectedArticle?.imageUrl" class="flex-shrink-0">
+              <img
+                :src="selectedArticle?.imageUrl || ''"
+                :alt="selectedArticle?.title || ''"
+                class="w-full max-h-64 object-cover rounded-t-2xl"
+              />
+            </div>
+
+            <div class="p-6 flex flex-col gap-4">
+              <!-- Meta: source · date · position -->
+              <div class="flex items-center gap-2 text-xs text-[#b88aaa] flex-wrap">
+                <span class="font-medium" x-text="selectedArticle?.source || ''"></span>
+                <span class="opacity-50">·</span>
+                <time x-text="selectedArticle?.dateDisplay || ''"></time>
+                <span class="ml-auto" x-text="positionLabel()"></span>
+              </div>
+
+              <!-- Title -->
+              <h2
+                class="text-lg font-bold text-[#2d2d2d] leading-snug"
+                x-text="selectedArticle?.title || ''"
+              ></h2>
+
+              <!-- Full description (HTML rendered) -->
+              <div
+                class="prose-detail text-sm text-[#444444] leading-relaxed"
+                x-html="selectedArticle?.descHTML || ''"
+              ></div>
+
+              <!-- Hint -->
+              <p class="text-xs text-[#b88aaa] italic border-t border-[#fddaeb] pt-3">
+                如需阅读全文，请访问原文链接
+              </p>
+
+              <!-- Read original button -->
+              <a
+                :href="selectedArticle?.link || '#'"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#ffb1c5] hover:bg-[#ff8fb1] text-white text-sm font-semibold transition-colors"
+              >
+                阅读原文
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Next article -->
+          <button
+            @click.stop="nextArticle()"
+            class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-white shadow-lg border border-[#f9c8e0] text-[#e8649a] hover:bg-[#fdd8eb] hover:scale-105 active:scale-95 transition-all"
+            aria-label="下一篇"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -91561,18 +92846,47 @@ CHAMPS劉:行，知道了，还有一跌
             this.$watch('active', () => {
               this.$nextTick(() => this._updateCount());
             });
+            // Lock page scroll while the detail overlay is open
+            this.$watch('detailOpen', (open) => {
+              document.body.style.overflow = open ? 'hidden' : '';
+            });
+            // Esc closes; arrow keys switch articles
+            window.addEventListener('keydown', (e) => {
+              if (!this.detailOpen) return;
+              if (e.key === 'Escape') {
+                this.closeDetail();
+              } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                this.nextArticle();
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                this.prevArticle();
+              }
+            });
           },
           _updateCount() {
-            if (this.active === 'all') {
-              this.visibleCount = this._articleCache.length;
-            } else {
-              this.visibleCount = this._articleCache.filter(el => el.dataset.src === this.active).length;
-            }
+            this.visibleCount = this._visibleArticles().length;
+          },
+          _visibleArticles() {
+            if (this.active === 'all') return this._articleCache;
+            return this._articleCache.filter(el => el.dataset.src === this.active);
           },
           setActive(src) {
             this.active = src;
+            this.closeDetail();
           },
-          selectArticle(el) {
+          closeDetail() {
+            this.detailOpen = false;
+            this.selectedArticle = null;
+          },
+          // 1-based "current / total" label for the desktop card
+          positionLabel() {
+            if (!this.selectedArticle) return '';
+            const list = this._visibleArticles();
+            const idx = list.indexOf(this.selectedArticle.el);
+            return idx >= 0 ? `${idx + 1} / ${list.length}` : '';
+          },
+          _setArticle(el) {
             const descTpl  = el.querySelector('template.desc-data');
             const imgEl    = el.querySelector('img');
             const timeEl   = el.querySelector('time');
@@ -91603,7 +92917,22 @@ CHAMPS劉:行，知道了，还有一跌
               imageUrl:    imgEl    ? imgEl.src                            : '',
               descHTML:    descHTML,
             };
+          },
+          selectArticle(el) {
+            this._setArticle(el);
             this.detailOpen = true;
+          },
+          nextArticle() {
+            const list = this._visibleArticles();
+            if (!list.length) return;
+            const idx = this.selectedArticle ? list.indexOf(this.selectedArticle.el) : -1;
+            this._setArticle(list[(idx + 1) % list.length]);
+          },
+          prevArticle() {
+            const list = this._visibleArticles();
+            if (!list.length) return;
+            const idx = this.selectedArticle ? list.indexOf(this.selectedArticle.el) : 0;
+            this._setArticle(list[(idx - 1 + list.length) % list.length]);
           }
         };
       }
